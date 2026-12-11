@@ -13,5 +13,6 @@
     { "pattern": "www.facacontas.com.br/*", "zone_name": "facacontas.com.br" }
   ],
   // Permite gerar link de prévia das branches de teste (wrangler preview).
-  "previews": {}
+  "previews": {},
+  "preview_urls": true
 }
