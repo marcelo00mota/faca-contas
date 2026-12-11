@@ -1,0 +1,7 @@
+# robots.txt — Faça Contas
+# Como usar: depois de registrar o domínio e hospedar o site, copie este
+# arquivo para a raiz do domínio como /robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://facacontas.com.br/sitemap.xml
