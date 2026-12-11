@@ -264,6 +264,7 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
         text-wrap:balance;
       }
       .card .lede{ color:var(--muted); margin:0 0 24px; font-size:15.5px; line-height:1.6; max-width:62ch; }
+      .card .lede-below{ margin:24px 0 0; }
 
       .fields{
         display:grid;
