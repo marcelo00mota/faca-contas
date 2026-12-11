@@ -1,0 +1,15 @@
+{
+  // Configuração do Faça Contas na Cloudflare.
+  // O site é estático: os arquivos da raiz do repositório são publicados como estão.
+  // Toda vez que uma mudança é salva no GitHub (branch main), a Cloudflare
+  // publica a nova versão automaticamente.
+  "name": "autumn-band-77b7",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  },
+  "routes": [
+    { "pattern": "facacontas.com.br", "custom_domain": true },
+    { "pattern": "www.facacontas.com.br/*", "zone_name": "facacontas.com.br" }
+  ]
+}
