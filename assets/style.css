@@ -604,3 +604,34 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
         .wrap{ padding-top:20px; }
         #calc1{ margin-top:18px; }
       }
+
+      /* ---------- MENU (celular) ---------- */
+      .menu-toggle{ display:none; }
+      .mobile-nav{ display:none; }
+      @media (max-width:640px){
+        .menu-toggle{
+          display:inline-flex; align-items:center; gap:7px; flex:none;
+          font-family:var(--sans); font-size:13.5px; font-weight:700;
+          background:var(--panel); color:var(--text);
+          border:1px solid var(--line); border-radius:999px;
+          padding:7px 14px; min-height:40px; cursor:pointer;
+          white-space:nowrap; margin-left:auto;
+        }
+        .menu-toggle:hover{ border-color:var(--faint); }
+        .menu-toggle:focus-visible{ outline:2px solid var(--green); outline-offset:2px; }
+        .theme-toggle{ margin-left:0; }
+        .theme-bar.menu-open .mobile-nav{ display:block; }
+        .mobile-nav{
+          border-top:1px solid var(--line-soft);
+          padding:8px 16px 14px;
+          max-width:880px; margin:0 auto;
+        }
+        .mobile-nav a{
+          display:block; padding:13px 12px;
+          font-size:16px; font-weight:600;
+          color:var(--text); text-decoration:none;
+          border-radius:12px;
+        }
+        .mobile-nav a:hover{ background:var(--stat-bg); }
+        .mobile-nav a[aria-current="page"]{ color:var(--green); background:var(--stat-bg); }
+      }

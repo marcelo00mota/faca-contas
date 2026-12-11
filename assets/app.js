@@ -455,3 +455,30 @@
       })();
 
     })();
+
+    /* ================= MENU DO CELULAR ================= */
+    (function () {
+      "use strict";
+      var btn = document.getElementById("menu-toggle");
+      var header = btn ? btn.closest(".theme-bar") : null;
+      if (!btn || !header) return;
+      function close() {
+        header.classList.remove("menu-open");
+        btn.setAttribute("aria-expanded", "false");
+        btn.setAttribute("aria-label", "Abrir menu");
+      }
+      btn.addEventListener("click", function () {
+        var open = header.classList.toggle("menu-open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        btn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+      });
+      header.querySelectorAll(".mobile-nav a").forEach(function (a) {
+        a.addEventListener("click", close);
+      });
+      document.addEventListener("click", function (e) {
+        if (header.classList.contains("menu-open") && !header.contains(e.target)) close();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") close();
+      });
+    })();

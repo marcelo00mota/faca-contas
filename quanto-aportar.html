@@ -87,11 +87,23 @@
           <a href="/#guias">Guias</a>
           <a href="/sobre">Sobre</a>
         </nav>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span>Menu</span>
+        </button>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="true" aria-label="Mudar para tema escuro">
           <span class="theme-switch" aria-hidden="true"><span class="theme-knob"></span></span>
           <span id="theme-toggle-label">escuro</span>
         </button>
       </div>
+      <nav class="mobile-nav" id="menu-mobile" aria-label="Menu do site">
+          <a href="/#calc1">Juros compostos</a>
+          <a href="/aposentadoria">Aposentadoria</a>
+          <a href="/quanto-aportar" aria-current="page">Quanto aportar</a>
+          <a href="/#guias">Guias</a>
+          <a href="/sobre">Sobre</a>
+        
+      </nav>
     </header>
 
     <main class="wrap">
@@ -177,14 +189,6 @@
         <p>Porque os juros rendem sobre os juros. Com mais tempo, cada real guardado tem mais anos para render — e os juros passam a fazer a maior parte do trabalho. No exemplo de R$ 100 mil, dobrar o prazo de 10 para 20 anos reduz o aporte mensal de R$ 500,34 para R$ 139,23.</p>
       </article>
 
-      <nav class="see-also" aria-labelledby="h-veja-tambem">
-        <h2 id="h-veja-tambem">Veja também</h2>
-        <ul>
-          <li><a href="/#calc1">Calculadora de juros compostos</a> <span>— veja quanto o seu dinheiro pode render com aportes que sobem todo ano</span></li>
-          <li><a href="/aposentadoria">Calculadora de aposentadoria e renda passiva</a> <span>— quanto juntar para viver de renda</span></li>
-          <li><a href="/guia-quanto-aportar">Guia: quanto guardar por mês para chegar na minha meta?</a> <span>— a ideia por trás desta conta, com exemplos</span></li>
-        </ul>
-      </nav>
 
       <footer>
         <div class="foot-brand"><span class="brand-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg></span> Faça Contas</div>

@@ -160,11 +160,23 @@
           <a href="/#guias">Guias</a>
           <a href="/sobre">Sobre</a>
         </nav>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span>Menu</span>
+        </button>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="true" aria-label="Mudar para tema escuro">
           <span class="theme-switch" aria-hidden="true"><span class="theme-knob"></span></span>
           <span id="theme-toggle-label">escuro</span>
         </button>
       </div>
+      <nav class="mobile-nav" id="menu-mobile" aria-label="Menu do site">
+          <a href="/#calc1" aria-current="page">Juros compostos</a>
+          <a href="/aposentadoria">Aposentadoria</a>
+          <a href="/quanto-aportar">Quanto aportar</a>
+          <a href="/#guias">Guias</a>
+          <a href="/sobre">Sobre</a>
+        
+      </nav>
     </header>
 
     <main class="wrap" id="calculadoras">
@@ -282,30 +294,6 @@
         <p>Porque a taxa de atualização corrige o aporte uma vez por ano. Se você colocou 5% ao ano, depois de 20 anos o aporte mensal é bem maior que no começo — e a calculadora mostra esse valor no resultado, no campo &quot;aporte mensal no último ano&quot;.</p>
       </article>
 
-      <section class="calc-cards" aria-labelledby="h-veja-tambem">
-        <h2 id="h-veja-tambem">Veja também</h2>
-        <p>As outras duas calculadoras têm página própria, com explicação completa — e os valores que você digitou aqui já vão preenchidos.</p>
-        <div class="guide-grid">
-          <article class="guide-card">
-            <span class="g-num">CALCULADORA 02</span>
-            <h3><a href="/aposentadoria">Aposentadoria e renda passiva</a></h3>
-            <p>Quanto juntar para viver de renda, com a meta corrigida pela inflação.</p>
-            <a class="g-link" href="/aposentadoria">Abrir a calculadora <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="guide-card">
-            <span class="g-num">CALCULADORA 03</span>
-            <h3><a href="/quanto-aportar">Quanto aportar para chegar na meta</a></h3>
-            <p>A conta ao contrário: quanto guardar por mês para chegar no valor que você quer.</p>
-            <a class="g-link" href="/quanto-aportar">Abrir a calculadora <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="guide-card">
-            <span class="g-num">GUIA 01</span>
-            <h3><a href="/guia-juros-compostos">O que são juros compostos?</a></h3>
-            <p>O famoso “juros sobre juros”, explicado com exemplos de valores de verdade.</p>
-            <a class="g-link" href="/guia-juros-compostos">Ler o guia <span aria-hidden="true">→</span></a>
-          </article>
-        </div>
-      </section>
 
       <!-- ===== GUIAS ===== -->
       <section class="guides" id="guias" aria-labelledby="h-guias">
