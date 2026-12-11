@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" id="meta-color-scheme" />
+    <script>
+      /* Aplica o tema escolhido antes de desenhar a página (sem piscar). */
+      try {
+        var temaSalvo = localStorage.getItem("faca-contas-tema");
+        if (temaSalvo === "light" || temaSalvo === "dark") {
+          document.documentElement.setAttribute("data-theme", temaSalvo);
+        }
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="data:," />
+    <title>Quanto Preciso Juntar para me Aposentar? | Faça Contas</title>
+    <meta name="description" content="Aprenda a transformar a renda mensal que você quer em capital necessário — e por que a inflação muda essa conta. Com exemplos e calculadora de aposentadoria grátis." />
+    <meta name="author" content="Faça Contas" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#3e7322" />
+    <link rel="canonical" href="https://facacontas.com.br/guia-aposentadoria" />
+    <link rel="sitemap" type="application/xml" title="Mapa do site — Faça Contas" href="/sitemap.xml" />
+    <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Faça Contas" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Quanto Preciso Juntar para me Aposentar? | Faça Contas" />
+    <meta property="og:description" content="Aprenda a transformar a renda mensal que você quer em capital necessário — e por que a inflação muda essa conta. Com exemplos e calculadora de aposentadoria grátis." />
+    <meta property="og:url" content="https://facacontas.com.br/guia-aposentadoria" />
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Quanto Preciso Juntar para me Aposentar? | Faça Contas" />
+    <meta name="twitter:description" content="Aprenda a transformar a renda mensal que você quer em capital necessário — e por que a inflação muda essa conta. Com exemplos e calculadora de aposentadoria grátis." />
+    <!-- Dados estruturados para o Google entender o site -->
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Quanto preciso juntar para me aposentar?",
+      "description": "Como transformar a renda mensal desejada em capital necessário, e por que a inflação muda essa conta.",
+      "inLanguage": "pt-BR",
+      "mainEntityOfPage": "https://facacontas.com.br/guia-aposentadoria",
+      "author": {
+            "@type": "Organization",
+            "name": "Faça Contas"
+      },
+      "publisher": {
+            "@type": "Organization",
+            "name": "Faça Contas"
+      }
+}
+    </script>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script src="/assets/app.js" defer></script>
+  </head>
+  <body>
+
+    <header class="theme-bar">
+      <div class="theme-bar-inner">
+        <a class="site-brand" href="/" aria-label="Faça Contas — página inicial">
+          <span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg></span>
+          <span class="brand-name">Faça <em>Contas</em></span>
+        </a>
+        <span class="theme-bar-label" id="theme-bar-label">Tema claro ativo</span>
+        <nav class="site-nav" aria-label="Navegação do site">
+          <a href="/#calc1">Juros compostos</a>
+          <a href="/aposentadoria">Aposentadoria</a>
+          <a href="/quanto-aportar">Quanto aportar</a>
+          <a href="/#guias">Guias</a>
+          <a href="/sobre">Sobre</a>
+        </nav>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span>Menu</span>
+        </button>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="true" aria-label="Mudar para tema escuro">
+          <span class="theme-switch" aria-hidden="true"><span class="theme-knob"></span></span>
+          <span id="theme-toggle-label">escuro</span>
+        </button>
+      </div>
+      <nav class="mobile-nav" id="menu-mobile" aria-label="Menu do site">
+          <a href="/#calc1">Juros compostos</a>
+          <a href="/aposentadoria">Aposentadoria</a>
+          <a href="/quanto-aportar">Quanto aportar</a>
+          <a href="/#guias">Guias</a>
+          <a href="/sobre">Sobre</a>
+        
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <!-- ===== GUIA 2: QUANTO PRECISO PARA ME APOSENTAR ===== -->
+      <article class="guide-page" aria-labelledby="h-guia2">
+        <a class="back-link" href="/#guias"><span aria-hidden="true">←</span> Voltar para os guias</a>
+        <h1 id="h-guia2">Quanto preciso juntar para me aposentar?</h1>
+        <p class="guide-lede">A ideia de “viver de renda” é simples: juntar um capital grande o bastante para que só o rendimento mensal dele pague as suas contas, sem precisar mexer no valor principal. A pergunta é: grande quanto?</p>
+
+        <h2>A conta, em palavras</h2>
+        <p>A conta é uma divisão: <strong>capital necessário = renda mensal que você quer ÷ taxa de rendimento do mês</strong>. Se o seu dinheiro rende 10% ao ano, isso dá mais ou menos 0,8% ao mês (0,7974%, para ser exato). Então cada R$ 1.000,00 de renda mensal “custam” cerca de R$ 125 mil de capital.</p>
+        <div class="example">
+          <p class="ex-title">Exemplo</p>
+          <p>Você quer uma renda de <strong>R$ 3.000,00 por mês</strong>, com rendimento de <strong>10% ao ano</strong>:</p>
+          <p><span class="ex-big">R$ 3.000,00 ÷ 0,7974% ≈ R$ 376.216,10</span></p>
+          <p>Com um capital de mais ou menos R$ 376 mil rendendo 10% ao ano, o rendimento de cada mês seria de uns R$ 3.000,00 — e o capital continuaria lá, rendendo de novo no mês seguinte.</p>
+        </div>
+        <p>Para você ter uma noção de outros valores, sempre com rendimento de 10% ao ano:</p>
+        <div class="guide-table">
+          <div class="table-scroll" style="max-height:none">
+            <table>
+              <thead><tr><th>Renda desejada</th><th>Capital necessário</th></tr></thead>
+              <tbody>
+                <tr><td>R$ 2.000,00 por mês</td><td>250.810,73</td></tr>
+                <tr><td>R$ 3.000,00 por mês</td><td>376.216,10</td></tr>
+                <tr><td>R$ 5.000,00 por mês</td><td>627.026,83</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h2>O detalhe que muda tudo: a inflação</h2>
+        <p>Tem um problema nessa conta: ela vale para <strong>hoje</strong>. Daqui a 20 anos, R$ 3.000,00 não vão comprar as mesmas coisas que compram agora, porque os preços sobem com a inflação.</p>
+        <p>Com uma inflação de <strong>4,5% ao ano</strong> (um exemplo próximo do IPCA de vários anos), para ter daqui a 20 anos o mesmo poder de compra dos R$ 3.000,00 de hoje, você precisaria receber <strong>R$ 7.235,14 por mês</strong>. E o capital necessário para essa renda sobe junto: cerca de <strong>R$ 907.325,64</strong>.</p>
+        <p>É por isso que a calculadora de aposentadoria do Faça Contas tem dois campos separados: a <strong>taxa de rendimento</strong>, que faz o capital crescer e paga a renda, e a <strong>taxa de inflação (IPCA)</strong>, que só corrige a sua meta ao longo do prazo. Ela mostra a sua meta já corrigida e o capital necessário para atingi-la.</p>
+
+        <h2>E como chegar nesse capital?</h2>
+        <p>Juntando um pouco todo mês, com os juros compostos trabalhando junto. Outro exemplo: começando com <strong>R$ 10.000,00</strong> e guardando <strong>R$ 500,00 por mês</strong> durante <strong>25 anos</strong>, a 10% ao ano, você chegaria a um capital de <strong>R$ 725.009,51</strong> — que, na mesma taxa, pagaria uma renda estimada de <strong>R$ 5.781,33 por mês</strong>.</p>
+        <p>Não existe um número único de “quanto preciso”: ele depende da renda que você quer, do prazo que você tem e das taxas que você digita. O papel da calculadora é mostrar esse número com as suas próprias premissas, para você ajustar o plano — aportar um pouco mais, dar mais tempo, ou rever a meta.</p>
+
+        <h2>Como usar a calculadora</h2>
+        <ol>
+          <li>Digite o <strong>aporte inicial</strong> e o <strong>aporte mensal</strong> que você consegue guardar.</li>
+          <li>Coloque a <strong>taxa de rendimento anual</strong> que você quer simular.</li>
+          <li>Coloque a <strong>taxa de inflação anual (IPCA)</strong> — ela só corrige a meta.</li>
+          <li>Escolha o <strong>prazo</strong> e digite a <strong>meta de renda mensal</strong>, em valores de hoje.</li>
+          <li>Veja o capital projetado, a renda estimada e se a meta é atingida.</li>
+        </ol>
+        <div class="guide-cta">
+          <a class="btn btn-primary" href="/aposentadoria">Calcular minha aposentadoria</a>
+          <a class="btn btn-ghost" href="/#guias">Ver os outros guias</a>
+        </div>
+        <p class="guide-fonte">As taxas deste guia são exemplos para explicar a conta. Rendimento de investimento varia e não é garantido — esta página é educacional e não é recomendação de investimento.</p>
+      </article>
+
+      
+
+      <footer>
+        <div class="foot-brand"><span class="brand-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg></span> Faça Contas</div>
+        <nav class="foot-links" aria-label="Páginas do site">
+          <a href="/sobre">Sobre</a>
+          <a href="/privacidade">Política de Privacidade</a>
+          <a href="/#guias">Guias rápidos</a>
+          <a href="/#calc1">Calculadoras</a>
+          <a href="/sitemap.xml">Mapa do site</a>
+          <a href="mailto:contato@facacontas.com.br">contato@facacontas.com.br</a>
+        </nav>
+        <p>Simulação educacional: as taxas são exemplos e os resultados são estimativas matemáticas, não promessas de rendimento. Esta página não é recomendação de investimento.</p>
+        <p>Todos os cálculos acontecem no seu navegador, com os valores que você digita.</p>
+      </footer>
+    </main>
+
+  </body>
+</html>

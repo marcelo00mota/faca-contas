@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" id="meta-color-scheme" />
+    <script>
+      /* Aplica o tema escolhido antes de desenhar a página (sem piscar). */
+      try {
+        var temaSalvo = localStorage.getItem("faca-contas-tema");
+        if (temaSalvo === "light" || temaSalvo === "dark") {
+          document.documentElement.setAttribute("data-theme", temaSalvo);
+        }
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="data:," />
+    <title>Quanto Aportar por Mês para Chegar na Meta? Calculadora | Faça Contas</title>
+    <meta name="description" content="A conta ao contrário: diga quanto quer ter no final, o prazo e a taxa, e descubra quanto precisa guardar por mês para chegar na sua meta. Grátis e sem cadastro." />
+    <meta name="keywords" content="quanto aportar por mês, quanto guardar por mês, calculadora de meta, juntar 100 mil" />
+    <meta name="author" content="Faça Contas" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#3e7322" />
+    <link rel="canonical" href="https://facacontas.com.br/quanto-aportar" />
+    <link rel="sitemap" type="application/xml" title="Mapa do site — Faça Contas" href="/sitemap.xml" />
+    <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Faça Contas" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Quanto Aportar por Mês para Chegar na Meta? Calculadora | Faça Contas" />
+    <meta property="og:description" content="A conta ao contrário: diga quanto quer ter no final, o prazo e a taxa, e descubra quanto precisa guardar por mês para chegar na sua meta. Grátis e sem cadastro." />
+    <meta property="og:url" content="https://facacontas.com.br/quanto-aportar" />
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Quanto Aportar por Mês para Chegar na Meta? Calculadora | Faça Contas" />
+    <meta name="twitter:description" content="A conta ao contrário: diga quanto quer ter no final, o prazo e a taxa, e descubra quanto precisa guardar por mês para chegar na sua meta. Grátis e sem cadastro." />
+    <!-- Dados estruturados para o Google entender o site -->
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@graph": [
+            {
+                  "@type": "WebSite",
+                  "@id": "https://facacontas.com.br/#website",
+                  "url": "https://facacontas.com.br/",
+                  "name": "Faça Contas",
+                  "description": "Calculadoras de investimento, matemática e estudo — feitas para quem está começando.",
+                  "inLanguage": "pt-BR"
+            },
+            {
+                  "@type": "WebApplication",
+                  "url": "https://facacontas.com.br/quanto-aportar",
+                  "name": "Quanto Aportar por Mês para Chegar na Meta? Calculadora | Faça Contas",
+                  "description": "Descubra quanto guardar por mês para chegar na sua meta, já contando o rendimento do aporte inicial.",
+                  "applicationCategory": "FinanceApplication",
+                  "operatingSystem": "Any",
+                  "browserRequirements": "Requires JavaScript",
+                  "inLanguage": "pt-BR",
+                  "isAccessibleForFree": true,
+                  "offers": {
+                        "@type": "Offer",
+                        "price": "0",
+                        "priceCurrency": "BRL"
+                  }
+            }
+      ]
+}
+    </script>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script src="/assets/app.js" defer></script>
+  </head>
+  <body>
+
+    <header class="theme-bar">
+      <div class="theme-bar-inner">
+        <a class="site-brand" href="/" aria-label="Faça Contas — página inicial">
+          <span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg></span>
+          <span class="brand-name">Faça <em>Contas</em></span>
+        </a>
+        <span class="theme-bar-label" id="theme-bar-label">Tema claro ativo</span>
+        <nav class="site-nav" aria-label="Navegação do site">
+          <a href="/#calc1">Juros compostos</a>
+          <a href="/aposentadoria">Aposentadoria</a>
+          <a href="/quanto-aportar" aria-current="page">Quanto aportar</a>
+          <a href="/#guias">Guias</a>
+          <a href="/sobre">Sobre</a>
+        </nav>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span>Menu</span>
+        </button>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="true" aria-label="Mudar para tema escuro">
+          <span class="theme-switch" aria-hidden="true"><span class="theme-knob"></span></span>
+          <span id="theme-toggle-label">escuro</span>
+        </button>
+      </div>
+      <nav class="mobile-nav" id="menu-mobile" aria-label="Menu do site">
+          <a href="/#calc1">Juros compostos</a>
+          <a href="/aposentadoria">Aposentadoria</a>
+          <a href="/quanto-aportar" aria-current="page">Quanto aportar</a>
+          <a href="/#guias">Guias</a>
+          <a href="/sobre">Sobre</a>
+        
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <!-- ===== 3. CALCULADORA REVERSA — QUANTO APORTAR ===== -->
+      <section class="card" id="calc3" aria-labelledby="h-calc3">
+        <h1 id="h-calc3">3 · Quanto aportar para chegar na meta</h1>
+        <form class="fields" id="f3" novalidate>
+          <div class="field full">
+            <label for="c3-meta">Meta — quanto você quer ter no final</label>
+            <div class="control"><span class="affix">R$</span><input id="c3-meta" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" /></div>
+          </div>
+          <div class="field">
+            <label for="c3-inicial">Aporte inicial</label>
+            <div class="control"><span class="affix">R$</span><input id="c3-inicial" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" /></div>
+          </div>
+          <div class="field">
+            <label for="c3-rendimento">Taxa de rendimento anual</label>
+            <div class="control"><input id="c3-rendimento" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><span class="affix">% a.a.</span></div>
+          </div>
+          <div class="field">
+            <label for="c3-prazo">Prazo</label>
+            <div class="control"><input id="c3-prazo" type="text" inputmode="numeric" autocomplete="off" placeholder="0" />
+              <select id="c3-prazo-unidade" aria-label="Unidade do prazo">
+                <option value="anos" selected>anos</option>
+                <option value="meses">meses</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c3-mensal-atual">Você já aporta por mês hoje? (opcional, para comparar)</label>
+            <div class="control"><span class="affix">R$</span><input id="c3-mensal-atual" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" /></div>
+          </div>
+        </form>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-calc="3">Calcular</button>
+          <button type="button" class="btn btn-ghost" data-reset="3">Limpar</button>
+        </div>
+        <div class="results" aria-live="polite">
+          <h3>Resultado</h3>
+          <div class="stats">
+            <div class="stat hero-stat"><div class="k">Aporte mensal necessário para chegar na meta</div><div class="v" id="r3-mensal">—</div></div>
+            <div class="stat"><div class="k">Quanto o aporte inicial vira sozinho no fim do prazo</div><div class="v" id="r3-inicial-final">—</div></div>
+            <div class="stat"><div class="k">Total que sai do seu bolso (inicial + aportes mensais)</div><div class="v" id="r3-investido">—</div></div>
+            <div class="stat"><div class="k">Total de juros que trabalham a seu favor</div><div class="v magenta" id="r3-juros">—</div></div>
+          </div>
+          <div class="status-line" id="r3-status">Digite a sua meta, o prazo e a taxa para ver quanto aportar por mês.</div>
+        </div>
+              <p class="lede lede-below">A conta ao contrário: você diz quanto quer ter no final, em quanto tempo e a que taxa, e ela mostra quanto você precisa guardar por mês para chegar lá — já contando o que o aporte inicial vai render sozinho.</p>
+      </section>
+
+      
+
+      <article class="calc-text" aria-labelledby="h-texto3">
+        <h2 id="h-texto3">3. Quanto aportar para chegar na meta</h2>
+        <h3>O que esta calculadora faz</h3>
+        <p>Muita gente não começa pelo aporte — começa pelo sonho: &quot;quero ter R$ 100 mil&quot;, &quot;quero a entrada do apartamento&quot;, &quot;quero um carro sem financiamento&quot;. Esta é a conta ao contrário: você diz onde quer chegar, e ela descobre quanto precisa sair do seu bolso todo mês.</p>
+        <p>Ela já conta o que o seu aporte inicial vai render sozinho durante o prazo, então o aporte mensal necessário é só o que falta para completar a meta. Também mostra quanto sai do seu bolso no total e quanto vem dos juros trabalhando a seu favor.</p>
+        <h3>Um exemplo com números de verdade</h3>
+        <p>Meta de R$ 100.000,00 em 10 anos, rendendo 10% ao ano, começando do zero. Você precisaria guardar R$ 500,34 por mês. Desses R$ 100 mil, R$ 60.040,87 saem do seu bolso e R$ 39.959,13 vêm dos juros. Quase 40% da meta é o tempo trabalhando por você.</p>
+        <h3>O prazo muda tudo</h3>
+        <p>Para a mesma meta de R$ 100.000,00, a 10% ao ano, veja como o aporte mensal muda conforme o tempo que você tem: em 5 anos, R$ 1.306,14 por mês (R$ 78.368,65 do bolso); em 10 anos, R$ 500,34 por mês (R$ 60.040,87 do bolso); em 20 anos, só R$ 139,23 por mês (R$ 33.414,12 do bolso). Em 20 anos, você coloca só R$ 33.414,12 do bolso e os juros completam o resto: R$ 66.585,88. Quanto antes você começa, menos precisa guardar por mês — o prazo é o maior aliado de quem está começando.</p>
+        <h3>Começar com um valor guardado ajuda bastante</h3>
+        <p>Se você já tem algum dinheiro guardado, ele rende durante todo o prazo e diminui o aporte mensal. No exemplo dos R$ 100 mil em 10 anos, um aporte inicial de R$ 10.000,00 vira R$ 25.937,42 sozinho — e o aporte necessário cai de R$ 500,34 para R$ 370,57 por mês.</p>
+        <p>E se o valor por mês ficar alto demais para o seu orçamento? Você tem três saídas honestas: aumentar o prazo, ajustar a meta ou começar com o que dá e subir o aporte depois. A calculadora mostra o efeito de cada escolha na hora, para você montar um plano que caiba na sua vida real.</p>
+        <h3>Campo por campo</h3>
+        <ul>
+          <li><strong>Meta — quanto você quer ter no final:</strong> o valor total que você quer juntar, em reais.</li>
+          <li><strong>Aporte inicial:</strong> o que você já tem guardado hoje. Pode ser zero — e, se tiver algum valor, ele rende durante todo o prazo e diminui o aporte mensal.</li>
+          <li><strong>Taxa de rendimento anual:</strong> quanto o dinheiro rende por ano na simulação. É só um exemplo: nenhum investimento garante essa taxa.</li>
+          <li><strong>Prazo:</strong> em quanto tempo você quer chegar na meta, em anos ou meses.</li>
+          <li><strong>Você já aporta por mês hoje? (opcional, para comparar):</strong> se você já guarda algum valor por mês, coloque aqui para comparar com o aporte necessário — a calculadora mostra se o que você guarda hoje já basta ou quanto falta.</li>
+        </ul>
+        <h3>Perguntas frequentes</h3>
+        <h3>O aporte inicial diminui mesmo o valor mensal?</h3>
+        <p>Sim. O dinheiro que você já tem rende durante todo o prazo. No exemplo de R$ 100 mil em 10 anos, R$ 10.000,00 guardados no começo viram R$ 25.937,42 sozinhos e derrubam o aporte de R$ 500,34 para R$ 370,57 por mês.</p>
+        <h3>E se o aporte mensal necessário for alto demais para mim?</h3>
+        <p>Você tem três saídas: aumentar o prazo, baixar a meta ou começar com o valor que cabe hoje e subir o aporte depois. Teste as três na calculadora e veja qual plano fica possível para você.</p>
+        <h3>Posso usar a calculadora para qualquer meta, não só investimento?</h3>
+        <p>Sim. A conta é matemática: vale para juntar a entrada de um apartamento, trocar de carro, fazer uma viagem ou qualquer objetivo com prazo e valor definidos. O que muda é só a taxa que você usa na simulação.</p>
+        <h3>A taxa de rendimento é garantida?</h3>
+        <p>Não. É um exemplo digitado por você para simular a conta. O rendimento de investimentos varia, pode ser maior ou menor, e esta página não é recomendação de investimento.</p>
+        <h3>Por que começar cedo faz tanta diferença?</h3>
+        <p>Porque os juros rendem sobre os juros. Com mais tempo, cada real guardado tem mais anos para render — e os juros passam a fazer a maior parte do trabalho. No exemplo de R$ 100 mil, dobrar o prazo de 10 para 20 anos reduz o aporte mensal de R$ 500,34 para R$ 139,23.</p>
+      </article>
+
+
+      <footer>
+        <div class="foot-brand"><span class="brand-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg></span> Faça Contas</div>
+        <nav class="foot-links" aria-label="Páginas do site">
+          <a href="/sobre">Sobre</a>
+          <a href="/privacidade">Política de Privacidade</a>
+          <a href="/#guias">Guias rápidos</a>
+          <a href="/#calc1">Calculadoras</a>
+          <a href="/sitemap.xml">Mapa do site</a>
+          <a href="mailto:contato@facacontas.com.br">contato@facacontas.com.br</a>
+        </nav>
+        <p>Simulação educacional: as taxas são exemplos e os resultados são estimativas matemáticas, não promessas de rendimento. Esta página não é recomendação de investimento.</p>
+        <p>Todos os cálculos acontecem no seu navegador, com os valores que você digita.</p>
+      </footer>
+    </main>
+
+  </body>
+</html>

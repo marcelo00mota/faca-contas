@@ -4,667 +4,191 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" id="meta-color-scheme" />
+    <script>
+      /* Aplica o tema escolhido antes de desenhar a página (sem piscar). */
+      try {
+        var temaSalvo = localStorage.getItem("faca-contas-tema");
+        if (temaSalvo === "light" || temaSalvo === "dark") {
+          document.documentElement.setAttribute("data-theme", temaSalvo);
+        }
+      } catch (e) {}
+    </script>
+    <script>
+      /* Endereços antigos (com #) continuam funcionando:
+         cada um leva para a página própria correspondente. */
+      (function () {
+        var rotas = {
+          "#calc2": "/aposentadoria",
+          "#calc3": "/quanto-aportar",
+          "#guia/juros-compostos": "/guia-juros-compostos",
+          "#guia/aposentadoria": "/guia-aposentadoria",
+          "#guia/meta": "/guia-quanto-aportar",
+          "#sobre": "/sobre",
+          "#privacidade": "/privacidade",
+          "#politica-de-privacidade": "/privacidade"
+        };
+        var destino = rotas[location.hash];
+        if (destino) location.replace(destino);
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
     <link rel="icon" href="data:," />
-    <title>Faça Contas — Juros compostos com aporte corrigido, aposentadoria e quanto aportar</title>
-    <meta name="description" id="meta-description" content="Faça Contas: calculadoras gratuitas de juros compostos, aposentadoria e quanto aportar por mês. Simule em português simples, sem cadastro, direto no navegador." />
+    <title>Faça Contas — Calculadora de Juros Compostos (opcional: aporte corrigido ao ano)</title>
+    <meta name="description" content="Calculadora gratuita de juros compostos com aporte mensal que sobe todo ano, mais calculadoras de aposentadoria e de quanto aportar por mês. Em português simples, sem cadastro, direto no navegador." />
     <meta name="keywords" content="juros compostos, calculadora de juros compostos, calculadora de aposentadoria, renda passiva, quanto aportar por mês, quanto juntar para aposentar, investimento para iniciantes" />
     <meta name="author" content="Faça Contas" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#3e7322" />
-    <link rel="canonical" id="meta-canonical" href="https://facacontas.com.br/" />
-    <link rel="sitemap" type="application/xml" title="Mapa do site — Faça Contas" href="data:application/octet-stream;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCEtLQogIE1hcGEgZG8gc2l0ZSDigJQgRmHDp2EgQ29udGFzCiAgRG9tw61uaW8gb2ZpY2lhbDogaHR0cHM6Ly9mYWNhY29udGFzLmNvbS5ici8KICBDb21vIHVzYXI6IGRlcG9pcyBkZSByZWdpc3RyYXIgbyBkb23DrW5pbyBlIGhvc3BlZGFyIG8gc2l0ZSwgY29waWUgZXN0ZQogIGFycXVpdm8gcGFyYSBhIHJhaXogZG8gZG9tw61uaW8gY29tbyAvc2l0ZW1hcC54bWwgKGp1bnRvIGRvIHJvYm90cy50eHQpCiAgZSBlbnZpZSBvIGVuZGVyZcOnbyBodHRwczovL2ZhY2Fjb250YXMuY29tLmJyL3NpdGVtYXAueG1sIG5vCiAgR29vZ2xlIFNlYXJjaCBDb25zb2xlIChtZW51IFNpdGVtYXBzKS4KICBBcyBww6FnaW5hcyBkZSBndWlhLCBTb2JyZSBlIFByaXZhY2lkYWRlIGhvamUgYWJyZW0gcG9yIMOibmNvcmEgKCMpIGRlbnRybwogIGRhIHDDoWdpbmEgcHJpbmNpcGFsLCBwb3IgaXNzbyBhcGFyZWNlbSBhYmFpeG8gY29tIG8gIyBjb3JyZXNwb25kZW50ZS4KICDDmmx0aW1hIGF0dWFsaXphw6fDo286IDIwMjYtMTItMDUKLS0+Cjx1cmxzZXQgeG1sbnM9Imh0dHA6Ly93d3cuc2l0ZW1hcHMub3JnL3NjaGVtYXMvc2l0ZW1hcC8wLjkiPgogIDx1cmw+CiAgICA8bG9jPmh0dHBzOi8vZmFjYWNvbnRhcy5jb20uYnIvPC9sb2M+CiAgICA8bGFzdG1vZD4yMDI2LTEyLTA1PC9sYXN0bW9kPgogICAgPGNoYW5nZWZyZXE+d2Vla2x5PC9jaGFuZ2VmcmVxPgogICAgPHByaW9yaXR5PjEuMDwvcHJpb3JpdHk+CiAgPC91cmw+CiAgPHVybD4KICAgIDxsb2M+aHR0cHM6Ly9mYWNhY29udGFzLmNvbS5ici8jY2FsYzE8L2xvYz4KICAgIDxsYXN0bW9kPjIwMjYtMTItMDU8L2xhc3Rtb2Q+CiAgICA8Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPgogICAgPHByaW9yaXR5PjAuOTwvcHJpb3JpdHk+CiAgPC91cmw+CiAgPHVybD4KICAgIDxsb2M+aHR0cHM6Ly9mYWNhY29udGFzLmNvbS5ici8jY2FsYzI8L2xvYz4KICAgIDxsYXN0bW9kPjIwMjYtMTItMDU8L2xhc3Rtb2Q+CiAgICA8Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPgogICAgPHByaW9yaXR5PjAuOTwvcHJpb3JpdHk+CiAgPC91cmw+CiAgPHVybD4KICAgIDxsb2M+aHR0cHM6Ly9mYWNhY29udGFzLmNvbS5ici8jY2FsYzM8L2xvYz4KICAgIDxsYXN0bW9kPjIwMjYtMTItMDU8L2xhc3Rtb2Q+CiAgICA8Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPgogICAgPHByaW9yaXR5PjAuOTwvcHJpb3JpdHk+CiAgPC91cmw+CiAgPHVybD4KICAgIDxsb2M+aHR0cHM6Ly9mYWNhY29udGFzLmNvbS5ici8jZ3VpYXM8L2xvYz4KICAgIDxsYXN0bW9kPjIwMjYtMTItMDU8L2xhc3Rtb2Q+CiAgICA8Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPgogICAgPHByaW9yaXR5PjAuODwvcHJpb3JpdHk+CiAgPC91cmw+CiAgPHVybD4KICAgIDxsb2M+aHR0cHM6Ly9mYWNhY29udGFzLmNvbS5ici8jZ3VpYS9qdXJvcy1jb21wb3N0b3M8L2xvYz4KICAgIDxsYXN0bW9kPjIwMjYtMTItMDU8L2xhc3Rtb2Q+CiAgICA8Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPgogICAgPHByaW9yaXR5PjAuODwvcHJpb3JpdHk+CiAgPC91cmw+CiAgPHVybD4KICAgIDxsb2M+aHR0cHM6Ly9mYWNhY29udGFzLmNvbS5ici8jZ3VpYS9hcG9zZW50YWRvcmlhPC9sb2M+CiAgICA8bGFzdG1vZD4yMDI2LTEyLTA1PC9sYXN0bW9kPgogICAgPGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT4KICAgIDxwcmlvcml0eT4wLjg8L3ByaW9yaXR5PgogIDwvdXJsPgogIDx1cmw+CiAgICA8bG9jPmh0dHBzOi8vZmFjYWNvbnRhcy5jb20uYnIvI2d1aWEvbWV0YTwvbG9jPgogICAgPGxhc3Rtb2Q+MjAyNi0xMi0wNTwvbGFzdG1vZD4KICAgIDxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+CiAgICA8cHJpb3JpdHk+MC44PC9wcmlvcml0eT4KICA8L3VybD4KICA8dXJsPgogICAgPGxvYz5odHRwczovL2ZhY2Fjb250YXMuY29tLmJyLyNzb2JyZTwvbG9jPgogICAgPGxhc3Rtb2Q+MjAyNi0xMi0wNTwvbGFzdG1vZD4KICAgIDxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+CiAgICA8cHJpb3JpdHk+MC42PC9wcmlvcml0eT4KICA8L3VybD4KICA8dXJsPgogICAgPGxvYz5odHRwczovL2ZhY2Fjb250YXMuY29tLmJyLyNwcml2YWNpZGFkZTwvbG9jPgogICAgPGxhc3Rtb2Q+MjAyNi0xMi0wNTwvbGFzdG1vZD4KICAgIDxjaGFuZ2VmcmVxPnllYXJseTwvY2hhbmdlZnJlcT4KICAgIDxwcmlvcml0eT4wLjU8L3ByaW9yaXR5PgogIDwvdXJsPgo8L3VybHNldD4K" />
+    <link rel="canonical" href="https://facacontas.com.br/" />
+    <link rel="sitemap" type="application/xml" title="Mapa do site — Faça Contas" href="/sitemap.xml" />
     <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Faça Contas" />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:title" id="meta-og-title" content="Faça Contas — Juros compostos com aporte corrigido, aposentadoria e quanto aportar" />
-    <meta property="og:description" id="meta-og-description" content="Calculadoras gratuitas de juros compostos, aposentadoria e quanto aportar por mês. Simule em português simples, sem cadastro, direto no navegador." />
-    <meta property="og:url" id="meta-og-url" content="https://facacontas.com.br/" />
+    <meta property="og:title" content="Faça Contas — Calculadora de Juros Compostos (opcional: aporte corrigido ao ano)" />
+    <meta property="og:description" content="Calculadora gratuita de juros compostos com aporte mensal que sobe todo ano, mais calculadoras de aposentadoria e de quanto aportar por mês. Em português simples, sem cadastro, direto no navegador." />
+    <meta property="og:url" content="https://facacontas.com.br/" />
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" id="meta-twitter-title" content="Faça Contas — Juros compostos com aporte corrigido, aposentadoria e quanto aportar" />
-    <meta name="twitter:description" id="meta-twitter-description" content="Calculadoras gratuitas de juros compostos, aposentadoria e quanto aportar por mês. Simule em português simples, sem cadastro, direto no navegador." />
+    <meta name="twitter:title" content="Faça Contas — Calculadora de Juros Compostos (opcional: aporte corrigido ao ano)" />
+    <meta name="twitter:description" content="Calculadora gratuita de juros compostos com aporte mensal que sobe todo ano, mais calculadoras de aposentadoria e de quanto aportar por mês. Em português simples, sem cadastro, direto no navegador." />
     <!-- Dados estruturados para o Google entender o site -->
     <script type="application/ld+json">
-    {
+{
       "@context": "https://schema.org",
       "@graph": [
-        {
-          "@type": "WebSite",
-          "@id": "https://facacontas.com.br/#website",
-          "url": "https://facacontas.com.br/",
-          "name": "Faça Contas",
-          "description": "Calculadoras de investimento, matemática e estudo — feitas para quem está começando.",
-          "inLanguage": "pt-BR"
-        },
-        {
-          "@type": "WebApplication",
-          "@id": "https://facacontas.com.br/#app",
-          "url": "https://facacontas.com.br/",
-          "name": "Faça Contas — Calculadoras de Investimento",
-          "applicationCategory": "FinanceApplication",
-          "operatingSystem": "Any",
-          "browserRequirements": "Requires JavaScript",
-          "inLanguage": "pt-BR",
-          "isAccessibleForFree": true,
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
-          "featureList": "Calculadora de juros compostos com aporte corrigido todo ano, Calculadora de aposentadoria e renda passiva, Calculadora de quanto aportar para chegar na meta"
-        },
-        {
-          "@type": "ItemList",
-          "name": "Páginas do Faça Contas",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Calculadoras de investimento", "url": "https://facacontas.com.br/" },
-            { "@type": "ListItem", "position": 2, "name": "O que são juros compostos?", "url": "https://facacontas.com.br/#guia/juros-compostos" },
-            { "@type": "ListItem", "position": 3, "name": "Quanto preciso juntar para me aposentar?", "url": "https://facacontas.com.br/#guia/aposentadoria" },
-            { "@type": "ListItem", "position": 4, "name": "Quanto guardar por mês para chegar na minha meta?", "url": "https://facacontas.com.br/#guia/meta" },
-            { "@type": "ListItem", "position": 5, "name": "Sobre o Faça Contas", "url": "https://facacontas.com.br/#sobre" },
-            { "@type": "ListItem", "position": 6, "name": "Política de Privacidade", "url": "https://facacontas.com.br/#privacidade" }
-          ]
-        }
+            {
+                  "@type": "WebSite",
+                  "@id": "https://facacontas.com.br/#website",
+                  "url": "https://facacontas.com.br/",
+                  "name": "Faça Contas",
+                  "description": "Calculadoras de investimento, matemática e estudo — feitas para quem está começando.",
+                  "inLanguage": "pt-BR"
+            },
+            {
+                  "@type": "WebApplication",
+                  "@id": "https://facacontas.com.br/#app",
+                  "url": "https://facacontas.com.br/",
+                  "name": "Faça Contas — Calculadoras de Investimento",
+                  "applicationCategory": "FinanceApplication",
+                  "operatingSystem": "Any",
+                  "browserRequirements": "Requires JavaScript",
+                  "inLanguage": "pt-BR",
+                  "isAccessibleForFree": true,
+                  "offers": {
+                        "@type": "Offer",
+                        "price": "0",
+                        "priceCurrency": "BRL"
+                  },
+                  "featureList": "Calculadora de juros compostos (opcional: aporte corrigido ao ano), Calculadora de aposentadoria e renda passiva, Calculadora de quanto aportar para chegar na meta"
+            },
+            {
+                  "@type": "ItemList",
+                  "name": "Páginas do Faça Contas",
+                  "itemListElement": [
+                        {
+                              "@type": "ListItem",
+                              "position": 1,
+                              "name": "Calculadora de juros compostos",
+                              "url": "https://facacontas.com.br/"
+                        },
+                        {
+                              "@type": "ListItem",
+                              "position": 2,
+                              "name": "Calculadora de aposentadoria e renda passiva",
+                              "url": "https://facacontas.com.br/aposentadoria"
+                        },
+                        {
+                              "@type": "ListItem",
+                              "position": 3,
+                              "name": "Quanto aportar para chegar na meta",
+                              "url": "https://facacontas.com.br/quanto-aportar"
+                        },
+                        {
+                              "@type": "ListItem",
+                              "position": 4,
+                              "name": "O que são juros compostos?",
+                              "url": "https://facacontas.com.br/guia-juros-compostos"
+                        },
+                        {
+                              "@type": "ListItem",
+                              "position": 5,
+                              "name": "Quanto preciso juntar para me aposentar?",
+                              "url": "https://facacontas.com.br/guia-aposentadoria"
+                        },
+                        {
+                              "@type": "ListItem",
+                              "position": 6,
+                              "name": "Quanto guardar por mês para chegar na minha meta?",
+                              "url": "https://facacontas.com.br/guia-quanto-aportar"
+                        },
+                        {
+                              "@type": "ListItem",
+                              "position": 7,
+                              "name": "Sobre o Faça Contas",
+                              "url": "https://facacontas.com.br/sobre"
+                        },
+                        {
+                              "@type": "ListItem",
+                              "position": 8,
+                              "name": "Política de Privacidade",
+                              "url": "https://facacontas.com.br/privacidade"
+                        }
+                  ]
+            }
       ]
-    }
+}
     </script>
-    <style>
-      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
-    </style>
-    <style>
-      :root{
-        color-scheme:dark;
-        --void:#050508;
-        --glow-a:#121521;
-        --glow-b:#090a10;
-        --foil:#1e232f;
-        --panel:#10131d;
-        --panel-2:#0b0d14;
-        --line:#262c40;
-        --line-soft:#1b2030;
-        --text:#eceef4;
-        --muted:#a7aec2;
-        --faint:#79819a;
-        --green:#7cbc54;
-        --green-hover:#8fd166;
-        --green-dark:#4c7a33;
-        --magenta:#e0568a;
-        --violet:#9a7fe0;
-        --red:#e06c5c;
-        --on-green:#0c1206;
-        --on-violet:#14101f;
-        --control-bg:#0a0c12;
-        --affix-bg:rgba(255,255,255,.02);
-        --select-bg:#141826;
-        --thead-bg:#141826;
-        --formula-bg:#08090f;
-        --formula-line:#2c3247;
-        --stat-bg:rgba(255,255,255,.025);
-        --status-bg:rgba(255,255,255,.02);
-        --hero-bg:rgba(124,188,84,.07);
-        --hero-line:rgba(124,188,84,.35);
-        --focus-ring:rgba(124,188,84,.35);
-        --ok-line:rgba(124,188,84,.5);
-        --ok-text:#cdeeb4;
-        --ok-bg:rgba(124,188,84,.08);
-        --miss-line:rgba(224,108,92,.45);
-        --miss-text:#f3c4bb;
-        --miss-bg:rgba(224,108,92,.07);
-        --music-on-bg:rgba(124,188,84,.12);
-        --bar-bg:#050508;
-        --chart-grid:#232839;
-        --chart-label:#79819a;
-        --chart-saldo:#7cbc54;
-        --chart-investido:#e0568a;
-        --chart-area:rgba(124,188,84,.13);
-        --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-        --sans:"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-        --shadow-card:0 1px 2px rgba(0,0,0,.35), 0 12px 32px -12px rgba(0,0,0,.45);
-        --shadow-btn:0 6px 16px -6px rgba(124,188,84,.55);
-        --header-bg:rgba(5,5,8,.82);
-      }
-      :root[data-theme="light"]{
-        color-scheme:light;
-        --void:#eef0f4;
-        --panel:#ffffff;
-        --panel-2:#f6f7fa;
-        --line:#c9cedd;
-        --line-soft:#dde0ea;
-        --text:#171a24;
-        --muted:#454d61;
-        --faint:#5d6579;
-        --green:#3e7322;
-        --green-hover:#35651d;
-        --green-dark:#2f5c1a;
-        --magenta:#b92a63;
-        --violet:#6545b8;
-        --red:#b23a2c;
-        --on-green:#ffffff;
-        --on-violet:#ffffff;
-        --control-bg:#ffffff;
-        --affix-bg:rgba(23,26,36,.04);
-        --select-bg:#eef0f5;
-        --thead-bg:#e8ebf2;
-        --formula-bg:#f1f3f7;
-        --formula-line:#b9c0d2;
-        --stat-bg:rgba(23,26,36,.04);
-        --status-bg:rgba(23,26,36,.03);
-        --hero-bg:rgba(62,115,34,.09);
-        --hero-line:rgba(62,115,34,.40);
-        --focus-ring:rgba(62,115,34,.35);
-        --ok-line:rgba(62,115,34,.55);
-        --ok-text:#2c5516;
-        --ok-bg:rgba(62,115,34,.10);
-        --miss-line:rgba(178,58,44,.45);
-        --miss-text:#8f2a1e;
-        --miss-bg:rgba(178,58,44,.08);
-        --music-on-bg:rgba(62,115,34,.12);
-        --bar-bg:#eef0f4;
-        --chart-grid:#d3d8e4;
-        --chart-label:#5d6579;
-        --chart-saldo:#3e7322;
-        --chart-investido:#b92a63;
-        --chart-area:rgba(62,115,34,.13);
-        --shadow-card:0 1px 2px rgba(23,26,36,.05), 0 16px 40px -20px rgba(23,26,36,.22);
-        --shadow-btn:0 6px 16px -6px rgba(62,115,34,.5);
-        --header-bg:rgba(255,255,255,.85);
-      }
-      *{ box-sizing:border-box; }
-      html{ scroll-behavior:smooth; }
-      body{
-        margin:0;
-        background:
-          radial-gradient(900px 480px at 85% -120px, var(--hero-bg), transparent 65%),
-          var(--void);
-        color:var(--text);
-        font-family:var(--sans);
-        font-size:16px;
-        line-height:1.6;
-        letter-spacing:-.011em;
-        -webkit-font-smoothing:antialiased;
-        text-rendering:optimizeLegibility;
-        overflow-x:hidden;
-      }
-      a{ color:inherit; }
-      ::selection{ background:var(--green); color:var(--on-green); }
-      body, .card, .control, .control select, thead th, .formula, .stat, .theme-bar{ transition:background-color .25s ease, color .25s ease, border-color .25s ease; }
-      @media (prefers-reduced-motion: reduce){
-        body, .card, .control, .control select, thead th, .formula, .stat, .theme-bar, .theme-toggle .theme-knob{ transition:none; }
-      }
-      /* ---------- HEADER DO SITE (fixo no topo) ---------- */
-      .theme-bar{
-        position:sticky; top:0; z-index:60;
-        background:var(--header-bg);
-        -webkit-backdrop-filter:blur(14px) saturate(1.4);
-        backdrop-filter:blur(14px) saturate(1.4);
-        border-bottom:1px solid var(--line-soft);
-      }
-      .theme-bar-inner{
-        max-width:880px; margin:0 auto;
-        padding:12px 24px;
-        display:flex; align-items:center; gap:20px;
-      }
-      .site-brand{
-        display:inline-flex; align-items:center; gap:10px;
-        text-decoration:none; flex:none;
-      }
-      .site-brand .brand-mark{
-        width:34px; height:34px; border-radius:10px; flex:none;
-        background:var(--green); color:var(--on-green);
-        display:inline-flex; align-items:center; justify-content:center;
-        box-shadow:var(--shadow-btn);
-      }
-      .site-brand .brand-mark svg{ display:block; }
-      .site-brand .brand-name{
-        font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.1;
-      }
-      .site-brand .brand-name em{ font-style:normal; color:var(--green); }
-      .site-nav{
-        display:flex; align-items:center; gap:4px;
-        margin-left:auto;
-      }
-      .site-nav a{
-        text-decoration:none; color:var(--muted);
-        font-size:14px; font-weight:600;
-        padding:8px 12px; border-radius:999px; white-space:nowrap;
-      }
-      .site-nav a:hover{ color:var(--text); background:var(--stat-bg); }
-      .theme-bar-label{
-        position:absolute; width:1px; height:1px; overflow:hidden;
-        clip:rect(0 0 0 0); white-space:nowrap;
-      }
-      .theme-toggle{
-        display:inline-flex; align-items:center; gap:9px; flex:none;
-        font-family:var(--sans); font-size:13.5px; font-weight:700;
-        background:var(--panel); color:var(--text);
-        border:1px solid var(--line); border-radius:999px;
-        padding:7px 14px 7px 10px; min-height:40px; cursor:pointer;
-        white-space:nowrap; margin-left:4px;
-      }
-      .theme-toggle:hover{ border-color:var(--faint); }
-      .theme-toggle:focus-visible{ outline:2px solid var(--green); outline-offset:2px; }
-      /* Chave de tema: trilho plano, círculo desliza
-         para a esquerda no tema claro e para a direita no tema escuro. */
-      .theme-toggle .theme-switch{
-        position:relative; flex:none;
-        width:54px; height:30px; border-radius:999px;
-        background:var(--select-bg);
-        border:1px solid var(--line);
-      }
-      .theme-toggle .theme-knob{
-        position:absolute; top:50%; left:3px;
-        width:22px; height:22px; border-radius:50%;
-        background:var(--green);
-        transform:translate(24px, -50%); /* tema escuro: círculo à direita */
-        transition:transform .38s cubic-bezier(.45,.05,.25,1.15);
-      }
-      :root[data-theme="light"] .theme-toggle .theme-knob{
-        transform:translate(0, -50%); /* tema claro: círculo à esquerda */
-      }
-
-      @media (prefers-reduced-motion: reduce){
-        html{ scroll-behavior:auto; }
-      }
-
-      /* ---------- CONTENT ---------- */
-      .wrap{
-        max-width:880px;
-        margin:0 auto;
-        padding:52px 24px 80px;
-      }
-      .page-head{ padding:12px 0 4px; }
-      .page-head h1{
-        font-family:var(--sans);
-        font-size:clamp(38px, 6.5vw, 54px);
-        line-height:1.06;
-        margin:0 0 16px;
-        font-weight:800;
-        letter-spacing:-.035em;
-        text-wrap:balance;
-      }
-      .page-head h1 .accent{ color:var(--green); }
-      .page-head .tagline{
-        font-size:clamp(18px, 2.6vw, 21px) !important;
-        font-weight:600; letter-spacing:-.015em; line-height:1.4;
-        color:var(--text) !important; margin:0 0 14px !important; max-width:34ch;
-      }
-      .page-head p{ color:var(--muted); margin:0 0 12px; max-width:64ch; font-size:15.5px; }
-      .hero-nav{
-        display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 4px;
-      }
-      .hero-nav a{
-        text-decoration:none; font-size:14px; font-weight:700;
-        color:var(--text); background:var(--panel);
-        border:1px solid var(--line); border-radius:999px;
-        padding:9px 16px; min-height:40px;
-        display:inline-flex; align-items:center; gap:8px;
-      }
-      .hero-nav a:hover{ border-color:var(--green); color:var(--green); }
-      .hero-nav a .n{
-        font-family:var(--mono); font-size:11.5px; font-weight:700;
-        color:var(--green);
-      }
-      .note{
-        display:flex; gap:12px;
-        border:1px solid var(--hero-line);
-        background:var(--hero-bg);
-        padding:14px 18px;
-        border-radius:14px;
-        color:var(--muted);
-        font-size:14.5px; line-height:1.55;
-        margin:26px 0 8px;
-      }
-      .note .note-ico{ flex:none; color:var(--green); margin-top:1px; }
-      .note strong{ color:var(--text); }
-
-      .card{
-        background:linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%);
-        border:1px solid var(--line);
-        border-radius:20px;
-        box-shadow:var(--shadow-card);
-        padding:32px 30px 28px;
-        margin-top:36px;
-        scroll-margin-top:92px;
-      }
-      .card h2{
-        font-family:var(--sans);
-        font-size:clamp(21px, 3vw, 25px);
-        font-weight:800;
-        letter-spacing:-.025em;
-        margin:0 0 8px;
-        line-height:1.25;
-        text-wrap:balance;
-      }
-      .card .lede{ color:var(--muted); margin:0 0 24px; font-size:15.5px; line-height:1.6; max-width:62ch; }
-
-      .fields{
-        display:grid;
-        grid-template-columns:1fr 1fr;
-        gap:14px 16px;
-      }
-      .field{ display:flex; flex-direction:column; gap:6px; min-width:0; }
-      .field.full{ grid-column:1 / -1; }
-      .field label{
-        font-size:13.5px;
-        font-weight:600;
-        color:var(--text);
-        letter-spacing:-.01em;
-        line-height:1.35;
-      }
-      .control{
-        display:flex; align-items:stretch;
-        background:var(--control-bg);
-        border:1px solid var(--line);
-        border-radius:12px;
-        overflow:hidden;
-      }
-      .control:hover{ border-color:var(--faint); }
-      .control:focus-within{ border-color:var(--green); outline:3px solid var(--focus-ring); outline-offset:0; }
-      .control:focus-within:hover{ border-color:var(--green); }
-      .control .affix{
-        display:flex; align-items:center;
-        padding:0 12px;
-        color:var(--faint);
-        font-size:13.5px; font-weight:600;
-        font-family:var(--mono);
-        white-space:nowrap;
-        background:var(--affix-bg);
-      }
-      .control input{
-        flex:1; min-width:0;
-        background:transparent;
-        border:0; outline:0;
-        color:var(--text);
-        font-size:16px; font-weight:600;
-        font-family:var(--mono);
-        font-variant-numeric:tabular-nums;
-        letter-spacing:-.02em;
-        padding:11px 12px;
-      }
-      .control input::placeholder{
-        color:var(--faint);
-        opacity:.5;
-      }
-      .control input:focus::placeholder{
-        color:transparent;
-        opacity:0;
-      }
-      .control select{
-        background:var(--select-bg);
-        color:var(--text);
-        border:0; border-left:1px solid var(--line);
-        font-family:var(--sans);
-        font-size:13.5px; font-weight:600;
-        padding:0 8px;
-        max-width:46%;
-        cursor:pointer;
-      }
-      .control select:focus{ outline:0; }
-
-      .actions{ display:flex; gap:10px; margin-top:24px; flex-wrap:wrap; }
-      .btn{
-        font-family:var(--sans);
-        font-size:15px; font-weight:700; letter-spacing:-.01em;
-        border-radius:999px;
-        padding:11px 26px;
-        min-height:46px;
-        cursor:pointer;
-        border:1px solid transparent;
-      }
-      .btn:focus-visible{ outline:3px solid var(--focus-ring); outline-offset:2px; }
-      .btn-primary{ background:var(--green); color:var(--on-green); box-shadow:var(--shadow-btn); }
-      .btn-primary:hover{ background:var(--green-hover); }
-      .btn-primary:active{ background:var(--green-dark); color:#fff; box-shadow:none; }
-      .btn-ghost{ background:transparent; color:var(--muted); border-color:var(--line); }
-      .btn-ghost:hover{ color:var(--text); border-color:var(--faint); }
-
-      .results{ margin-top:28px; border-top:1px solid var(--line-soft); padding-top:22px; }
-      .results h3{
-        font-size:12.5px; text-transform:uppercase; letter-spacing:.14em;
-        color:var(--faint); margin:0 0 14px; font-weight:700;
-      }
-      .stats{
-        display:grid;
-        grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
-        gap:12px;
-      }
-      .stat{
-        background:var(--stat-bg);
-        border:1px solid var(--line-soft);
-        border-radius:14px;
-        padding:16px 16px 14px;
-      }
-      .stat .k{ font-size:13px; font-weight:500; color:var(--muted); margin-bottom:6px; line-height:1.4; }
-      .stat .v{ font-family:var(--mono); font-size:17.5px; font-weight:700; line-height:1.25; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
-      .stat.hero-stat{ grid-column:1 / -1; background:var(--hero-bg); border-color:var(--hero-line); padding:20px; }
-      .stat.hero-stat .k{ font-weight:600; }
-      .stat.hero-stat .v{ font-size:clamp(26px, 4.5vw, 32px); color:var(--green); }
-      .stat .v.magenta{ color:var(--magenta); }
-      .stat .v.violet{ color:var(--violet); }
-      .status-line{
-        margin-top:14px;
-        padding:14px 16px;
-        border-radius:12px;
-        font-size:15px; line-height:1.55;
-        border:1px solid var(--line);
-        background:var(--status-bg);
-      }
-      .status-line.ok{ border-color:var(--ok-line); color:var(--ok-text); background:var(--ok-bg); }
-      .status-line.miss{ border-color:var(--miss-line); color:var(--miss-text); background:var(--miss-bg); }
-
-      .formula{
-        margin-top:20px;
-        background:var(--formula-bg);
-        border:1px solid var(--formula-line);
-        border-radius:12px;
-        padding:15px 17px;
-        font-size:14px; line-height:1.6;
-        color:var(--muted);
-      }
-      .formula .f{
-        display:block;
-        font-family:var(--mono);
-        color:var(--text);
-        font-size:13.5px; font-weight:600;
-        margin-bottom:7px;
-        overflow-wrap:anywhere;
-      }
-      .formula p{ margin:0; }
-
-      .chart-box{ margin-top:22px; }
-      .chart-box h4, .table-box h4{
-        font-size:12.5px; text-transform:uppercase; letter-spacing:.14em;
-        color:var(--faint); margin:0 0 10px; font-weight:700;
-      }
-      .chart-box svg{ width:100%; height:auto; display:block; }
-      .legend{ display:flex; gap:18px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin-top:8px; }
-      .legend span{ display:inline-flex; align-items:center; gap:7px; }
-      .legend .sw{ width:22px; height:3px; border-radius:2px; display:inline-block; }
-
-      .table-box{ margin-top:24px; }
-      .table-scroll{ max-height:340px; overflow-y:auto; border:1px solid var(--line-soft); border-radius:12px; }
-      table{ border-collapse:collapse; width:100%; font-size:13.5px; }
-      thead th{
-        position:sticky; top:0;
-        background:var(--thead-bg);
-        color:var(--muted);
-        font-family:var(--sans);
-        font-weight:700; font-size:12.5px;
-        text-align:right;
-        padding:10px 12px;
-        white-space:nowrap;
-      }
-      thead th:first-child{ text-align:left; }
-      tbody td{
-        padding:7px 10px;
-        text-align:right;
-        font-family:var(--mono);
-        border-top:1px solid var(--line-soft);
-        white-space:nowrap;
-      }
-      tbody td:first-child{ text-align:left; font-family:var(--sans); color:var(--muted); }
-      tbody tr:last-child td{ color:var(--green); font-weight:700; }
-      tbody tr:last-child td:first-child{ color:var(--green); }
-
-      footer{
-        margin-top:56px;
-        border-top:1px solid var(--line-soft);
-        padding-top:22px;
-        color:var(--faint);
-        font-size:13.5px; line-height:1.6;
-      }
-      footer .foot-brand{
-        display:flex; align-items:center; gap:9px;
-        color:var(--text); font-weight:800; font-size:15px; letter-spacing:-.02em;
-        margin-bottom:10px;
-      }
-      footer .foot-brand .brand-mark{
-        width:26px; height:26px; border-radius:8px;
-        background:var(--green); color:var(--on-green);
-        display:inline-flex; align-items:center; justify-content:center;
-      }
-      footer p{ margin:0 0 8px; max-width:64ch; }
-      .foot-links{ display:flex; flex-wrap:wrap; gap:8px 18px; margin:14px 0 12px; }
-      .foot-links a{ color:var(--muted); text-decoration:none; font-size:14px; font-weight:600; }
-      .foot-links a:hover{ color:var(--green); text-decoration:underline; }
-
-      /* ---------- GUIAS (páginas de explicação) ---------- */
-      .guides{ margin-top:64px; scroll-margin-top:92px; }
-      .guides h2{
-        font-family:var(--sans); font-size:clamp(24px, 3.4vw, 30px);
-        font-weight:800; letter-spacing:-.025em; margin:0 0 8px;
-      }
-      .guides > p{ color:var(--muted); margin:0 0 8px; font-size:15.5px; max-width:62ch; }
-      .guide-grid{
-        display:grid; grid-template-columns:repeat(3, 1fr);
-        gap:14px; margin-top:18px;
-      }
-      .guide-card{
-        background:var(--panel); border:1px solid var(--line-soft);
-        border-radius:16px; padding:20px 20px 16px;
-        display:flex; flex-direction:column;
-      }
-      .guide-card .g-num{
-        font-family:var(--mono); font-size:12px; font-weight:700; color:var(--green);
-        margin-bottom:10px;
-      }
-      .guide-card h3{ font-size:17px; font-weight:700; letter-spacing:-.015em; margin:0 0 6px; line-height:1.35; }
-      .guide-card h3 a{ text-decoration:none; }
-      .guide-card h3 a:hover{ color:var(--green); }
-      .guide-card p{ color:var(--muted); margin:0 0 14px; font-size:14.5px; line-height:1.6; }
-      .guide-card .g-link{
-        margin-top:auto; font-size:14px; font-weight:700; color:var(--green);
-        text-decoration:none; display:inline-flex; align-items:center; gap:6px;
-      }
-      .guide-card .g-link:hover{ text-decoration:underline; }
-
-      main.reading-guide .home-view{ display:none; }
-      .guide-page[hidden]{ display:none !important; }
-      .guide-page{ padding:8px 0 4px; }
-      .back-link{
-        display:inline-flex; align-items:center; gap:7px;
-        font-size:14px; font-weight:700; color:var(--muted);
-        text-decoration:none; margin-bottom:22px;
-      }
-      .back-link:hover{ color:var(--green); }
-      .guide-page h1{
-        font-family:var(--sans);
-        font-size:clamp(30px, 5vw, 42px);
-        line-height:1.12; font-weight:800; letter-spacing:-.03em;
-        margin:0 0 14px; text-wrap:balance;
-      }
-      .guide-page .guide-lede{
-        font-size:17px; line-height:1.6; color:var(--text);
-        margin:0 0 10px; max-width:62ch;
-      }
-      .guide-page h2{
-        font-family:var(--sans); font-size:20px; font-weight:800;
-        letter-spacing:-.02em; margin:30px 0 8px; line-height:1.3;
-      }
-      .guide-page p{ color:var(--muted); margin:0 0 12px; max-width:66ch; line-height:1.7; font-size:15.5px; }
-      .guide-page p strong, .guide-page li strong{ color:var(--text); }
-      .guide-page ul, .guide-page ol{ color:var(--muted); margin:0 0 12px; padding-left:22px; line-height:1.7; font-size:15.5px; max-width:66ch; }
-      .guide-page li{ margin-bottom:6px; }
-      .example{
-        background:var(--hero-bg); border:1px solid var(--hero-line);
-        border-radius:14px; padding:16px 18px; margin:16px 0 18px;
-      }
-      .example .ex-title{
-        font-size:12.5px; text-transform:uppercase; letter-spacing:.14em;
-        color:var(--green); font-weight:700; margin:0 0 8px;
-      }
-      .example p{ margin:0 0 8px; }
-      .example p:last-child{ margin-bottom:0; }
-      .example .ex-big{
-        font-family:var(--mono); font-size:19px; font-weight:700;
-        color:var(--text); letter-spacing:-.02em;
-      }
-      .guide-table{ margin:14px 0 18px; max-width:560px; }
-      .guide-cta{ margin:28px 0 6px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
-      .guide-cta a.btn{ text-decoration:none; display:inline-flex; align-items:center; }
-      .guide-fonte{ font-size:13.5px; color:var(--faint); margin-top:18px; }
-
-      @media (max-width:640px){
-        .guide-grid{ grid-template-columns:1fr; }
-        .example .ex-big{ font-size:17px; }
-      }
-
-      @media (max-width:640px){
-        .site-nav{ display:none; }
-        .theme-bar-inner{ padding:10px 16px; gap:10px; }
-        .theme-toggle{ margin-left:auto; }
-        .wrap{ padding:36px 16px 60px; }
-        .card{ padding:24px 18px 22px; border-radius:16px; }
-        .fields{ grid-template-columns:1fr; }
-        .field.full{ grid-column:auto; }
-        .stats{ grid-template-columns:repeat(auto-fit, minmax(168px, 1fr)); }
-        .stat .v{ font-size:16.5px; }
-        table{ font-size:11.5px; }
-        thead th, tbody td{ padding:6px 5px; }
-      }
-    </style>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script src="/assets/app.js" defer></script>
   </head>
   <body>
 
     <header class="theme-bar">
       <div class="theme-bar-inner">
-        <a class="site-brand" href="#calculadoras" aria-label="Faça Contas — voltar ao topo">
+        <a class="site-brand" href="/" aria-label="Faça Contas — página inicial">
           <span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg></span>
           <span class="brand-name">Faça <em>Contas</em></span>
         </a>
         <span class="theme-bar-label" id="theme-bar-label">Tema claro ativo</span>
         <nav class="site-nav" aria-label="Navegação do site">
-          <a href="#calc1">Juros compostos</a>
-          <a href="#calc2">Aposentadoria</a>
-          <a href="#calc3">Meta</a>
-          <a href="#guias">Guias</a>
-          <a href="#sobre">Sobre</a>
+          <a href="/#calc1" aria-current="page">Juros compostos</a>
+          <a href="/aposentadoria">Aposentadoria</a>
+          <a href="/quanto-aportar">Quanto aportar</a>
+          <a href="/#guias">Guias</a>
+          <a href="/sobre">Sobre</a>
         </nav>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span>Menu</span>
+        </button>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="true" aria-label="Mudar para tema escuro">
           <span class="theme-switch" aria-hidden="true"><span class="theme-knob"></span></span>
           <span id="theme-toggle-label">escuro</span>
         </button>
       </div>
+      <nav class="mobile-nav" id="menu-mobile" aria-label="Menu do site">
+          <a href="/#calc1" aria-current="page">Juros compostos</a>
+          <a href="/aposentadoria">Aposentadoria</a>
+          <a href="/quanto-aportar">Quanto aportar</a>
+          <a href="/#guias">Guias</a>
+          <a href="/sobre">Sobre</a>
+        
+      </nav>
     </header>
 
     <main class="wrap" id="calculadoras">
-      <header class="page-head home-view">
+      <header class="page-head">
         <h1>Seu dinheiro, <span class="accent">rendendo</span> no seu ritmo.</h1>
         <p class="tagline">Calculadoras de investimento — feitas para quem está começando.</p>
-        <p>Três calculadoras para estimar quanto o seu dinheiro pode render com juros compostos quando o aporte mensal também sobe todo ano, corrigido por uma taxa própria, separada da taxa de juros, quanto você precisa juntar para viver de renda na aposentadoria e quanto você precisa aportar por mês para chegar na sua meta.</p>
-        <p>Os resultados mudam na hora, conforme você digita. O aporte inicial, o prazo e a taxa de rendimento anual valem para as três calculadoras, e o aporte mensal é compartilhado entre a primeira e a segunda (na terceira ele entra como comparação): o que você digita em uma aparece nas outras. A taxa que atualiza o aporte existe só na primeira calculadora e não muda as outras. Todos os valores de dinheiro estão em reais.</p>
-        <nav class="hero-nav" aria-label="Ir para uma calculadora">
-          <a href="#calc1"><span class="n">01</span> Juros compostos</a>
-          <a href="#calc2"><span class="n">02</span> Aposentadoria</a>
-          <a href="#calc3"><span class="n">03</span> Quanto aportar</a>
-        </nav>
-        <div class="note"><span class="note-ico" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></span><span><strong>Aviso:</strong> isto é uma simulação educacional. As taxas usadas nas contas são exemplos digitados por você e não são garantidas. Esta página não é recomendação de investimento.</span></div>
+        <p class="hero-short">Sem cadastro, direto no navegador. Os valores que você digitar aqui já vêm preenchidos nas outras calculadoras.</p>
       </header>
 
-      <!-- ===== 1. JUROS COMPOSTOS COM APORTE CORRIGIDO TODO ANO ===== -->
-      <section class="card home-view" id="calc1" aria-labelledby="h-calc1">
-        <h2 id="h-calc1">1 · Juros compostos com aporte corrigido todo ano</h2>
-        <p class="lede">Mostra quanto um valor inicial cresce com o tempo quando recebe aportes mensais e rende juros sobre juros — com um detalhe: o aporte mensal não fica parado. A cada 12 meses ele é corrigido pela taxa de atualização do aporte, uma taxa separada da taxa de juros. A taxa de juros só rende o saldo; a taxa de atualização só reajusta quanto você guarda por mês, como quando o seu salário sobe e você consegue guardar um pouco mais.</p>
+      <!-- ===== 1. JUROS COMPOSTOS (OPCIONAL: APORTE CORRIGIDO AO ANO) ===== -->
+      <section class="card" id="calc1" aria-labelledby="h-calc1">
+        <h2 id="h-calc1">1 · Juros compostos (opcional: aporte corrigido ao ano)</h2>
         <form class="fields" id="f1" novalidate>
           <div class="field">
             <label for="c1-inicial">Aporte inicial</label>
@@ -727,1008 +251,92 @@
             </div>
           </div>
         </div>
+              <p class="lede lede-below">Mostra quanto um valor inicial cresce com o tempo quando recebe aportes mensais e rende juros sobre juros — com um detalhe: o aporte mensal não fica parado. A cada 12 meses ele é corrigido pela taxa de atualização do aporte, uma taxa separada da taxa de juros. A taxa de juros só rende o saldo; a taxa de atualização só reajusta quanto você guarda por mês, como quando o seu salário sobe e você consegue guardar um pouco mais.</p>
       </section>
 
-      <!-- ===== 2. APOSENTADORIA E RENDA PASSIVA ===== -->
-      <section class="card home-view" id="calc2" aria-labelledby="h-calc2">
-        <h2 id="h-calc2">2 · Aposentadoria e renda passiva</h2>
-        <p class="lede">Projeta o capital que você terá no fim do prazo, a renda mensal que esse capital pode pagar e quanto capital a sua meta de renda exige. O rendimento faz o dinheiro crescer; a inflação (IPCA) só corrige a sua meta ao longo do tempo.</p>
-        <form class="fields" id="f2" novalidate>
-          <div class="field">
-            <label for="c2-inicial">Aporte inicial</label>
-            <div class="control"><span class="affix">R$</span><input id="c2-inicial" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" /></div>
-          </div>
-          <div class="field">
-            <label for="c2-mensal">Aporte mensal</label>
-            <div class="control"><span class="affix">R$</span><input id="c2-mensal" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" /></div>
-          </div>
-          <div class="field">
-            <label for="c2-rendimento">Taxa de rendimento anual</label>
-            <div class="control"><input id="c2-rendimento" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><span class="affix">% a.a.</span></div>
-          </div>
-          <div class="field">
-            <label for="c2-taxa">Taxa de inflação anual (IPCA)</label>
-            <div class="control"><input id="c2-taxa" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><span class="affix">% a.a.</span></div>
-          </div>
-          <div class="field">
-            <label for="c2-prazo">Prazo</label>
-            <div class="control"><input id="c2-prazo" type="text" inputmode="numeric" autocomplete="off" placeholder="0" />
-              <select id="c2-prazo-unidade" aria-label="Unidade do prazo">
-                <option value="anos" selected>anos</option>
-                <option value="meses">meses</option>
-              </select>
-            </div>
-          </div>
-          <div class="field full">
-            <label for="c2-meta">Meta de renda mensal desejada (em valores de hoje)</label>
-            <div class="control"><span class="affix">R$</span><input id="c2-meta" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" /></div>
-          </div>
-        </form>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" data-calc="2">Calcular</button>
-          <button type="button" class="btn btn-ghost" data-reset="2">Limpar</button>
-        </div>
-        <div class="results" aria-live="polite">
-          <h3>Resultado</h3>
-          <div class="stats">
-            <div class="stat hero-stat"><div class="k">Capital final projetado</div><div class="v" id="r2-capital">—</div></div>
-            <div class="stat"><div class="k">Renda mensal estimada com esse capital</div><div class="v" id="r2-renda">—</div></div>
-            <div class="stat"><div class="k">Meta corrigida pela inflação no fim do prazo</div><div class="v" id="r2-meta-corrigida">—</div></div>
-            <div class="stat"><div class="k">Capital necessário para a sua meta corrigida</div><div class="v violet" id="r2-necessario">—</div></div>
-          </div>
-          <div class="status-line" id="r2-status">Preencha os valores para ver se a meta é atingida.</div>
-        </div>
-      </section>
+      
 
-      <!-- ===== 3. CALCULADORA REVERSA — QUANTO APORTAR ===== -->
-      <section class="card home-view" id="calc3" aria-labelledby="h-calc3">
-        <h2 id="h-calc3">3 · Quanto aportar para chegar na meta</h2>
-        <p class="lede">A conta ao contrário: você diz quanto quer ter no final, em quanto tempo e a que taxa, e ela mostra quanto você precisa guardar por mês para chegar lá — já contando o que o aporte inicial vai render sozinho.</p>
-        <form class="fields" id="f3" novalidate>
-          <div class="field full">
-            <label for="c3-meta">Meta — quanto você quer ter no final</label>
-            <div class="control"><span class="affix">R$</span><input id="c3-meta" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" /></div>
-          </div>
-          <div class="field">
-            <label for="c3-inicial">Aporte inicial</label>
-            <div class="control"><span class="affix">R$</span><input id="c3-inicial" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" /></div>
-          </div>
-          <div class="field">
-            <label for="c3-rendimento">Taxa de rendimento anual</label>
-            <div class="control"><input id="c3-rendimento" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><span class="affix">% a.a.</span></div>
-          </div>
-          <div class="field">
-            <label for="c3-prazo">Prazo</label>
-            <div class="control"><input id="c3-prazo" type="text" inputmode="numeric" autocomplete="off" placeholder="0" />
-              <select id="c3-prazo-unidade" aria-label="Unidade do prazo">
-                <option value="anos" selected>anos</option>
-                <option value="meses">meses</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="c3-mensal-atual">Você já aporta por mês hoje? (opcional, para comparar)</label>
-            <div class="control"><span class="affix">R$</span><input id="c3-mensal-atual" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" /></div>
-          </div>
-        </form>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" data-calc="3">Calcular</button>
-          <button type="button" class="btn btn-ghost" data-reset="3">Limpar</button>
-        </div>
-        <div class="results" aria-live="polite">
-          <h3>Resultado</h3>
-          <div class="stats">
-            <div class="stat hero-stat"><div class="k">Aporte mensal necessário para chegar na meta</div><div class="v" id="r3-mensal">—</div></div>
-            <div class="stat"><div class="k">Quanto o aporte inicial vira sozinho no fim do prazo</div><div class="v" id="r3-inicial-final">—</div></div>
-            <div class="stat"><div class="k">Total que sai do seu bolso (inicial + aportes mensais)</div><div class="v" id="r3-investido">—</div></div>
-            <div class="stat"><div class="k">Total de juros que trabalham a seu favor</div><div class="v magenta" id="r3-juros">—</div></div>
-          </div>
-          <div class="status-line" id="r3-status">Digite a sua meta, o prazo e a taxa para ver quanto aportar por mês.</div>
-        </div>
-      </section>
+      <div class="note"><span class="note-ico" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></span><span><strong>Aviso:</strong> isto é uma simulação educacional. As taxas usadas nas contas são exemplos digitados por você e não são garantidas. Esta página não é recomendação de investimento.</span></div>
+
+      <article class="calc-text" aria-labelledby="h-texto1">
+        <h2 id="h-texto1">1. Juros compostos (opcional: aporte corrigido ao ano)</h2>
+        <h3>O que esta calculadora faz</h3>
+        <p>Ela mostra quanto o seu dinheiro pode virar no futuro quando você junta duas coisas: um valor que você já tem guardado e um valor que você guarda todo mês, rendendo juros sobre juros. O detalhe dela é que o aporte mensal não fica parado: uma vez por ano ele é corrigido por uma taxa que você escolhe, separada da taxa de juros.</p>
+        <p>Isso imita a vida real. Quando o salário sobe, a pessoa consegue guardar um pouco mais por mês — e aqui dá para simular exatamente isso, em vez de fingir que o aporte vai ser o mesmo para sempre.</p>
+        <p>No fim, a calculadora mostra o valor final, quanto saiu do seu bolso no total, quanto veio só dos juros e qual vai ser o aporte mensal no último ano. Também mostra uma tabela ano a ano, para você ver o crescimento acontecendo aos poucos, e não só o número final.</p>
+        <h3>Como funciona a conta</h3>
+        <p>Juros compostos são os famosos &quot;juros sobre juros&quot;: o rendimento de cada mês se junta ao seu dinheiro e, no mês seguinte, rende junto com ele. No começo a diferença é pequena, mas com o passar dos anos o crescimento acelera — é como uma bola de neve descendo a montanha.</p>
+        <p>Aqui tem duas taxas diferentes, e não dá para confundir as duas. A taxa de juros só rende o saldo: é ela que faz o dinheiro crescer. A taxa que atualiza o aporte só reajusta quanto você guarda por mês: ela não rende nada, só aumenta o valor do aporte uma vez por ano. Por exemplo, se você colocar 5% de atualização, um aporte de R$ 300,00 por mês vira R$ 315,00 no segundo ano, R$ 330,75 no terceiro, e assim por diante.</p>
+        <h3>Um exemplo com números</h3>
+        <p>Imagine que você guarda R$ 1.000,00 rendendo 10% ao ano e não coloca nem tira mais nada. Depois de 1 ano, o saldo é R$ 1.100,00. Depois de 10 anos, são R$ 2.593,74 — quase R$ 600,00 a mais do que seriam com juros simples, sem você colocar nenhum real extra.</p>
+        <p>Agora imagine que, além disso, você guarda R$ 300,00 por mês, a 10% ao ano, durante 20 anos. Do seu bolso saem R$ 72.000,00, e o valor final é R$ 215.477,77. Ou seja: R$ 143.477,77 vieram só dos juros — mais do que o dobro do que você colocou.</p>
+        <p>E se os R$ 300,00 subirem 5% ao ano? No último ano o aporte já seria de R$ 758,09 por mês, e o valor final subiria para R$ 306.556,09. Você colocaria R$ 119.037,43 do bolso ao longo dos 20 anos — e ganharia mais de R$ 91 mil a mais no resultado final, comparado ao aporte parado. É o efeito de subir o aporte junto com a renda.</p>
+        <h3>Campo por campo</h3>
+        <ul>
+          <li><strong>Aporte inicial:</strong> o que você já tem guardado hoje. Pode ser zero, se você está começando do zero.</li>
+          <li><strong>Aporte mensal do primeiro ano:</strong> quanto você consegue guardar por mês no começo. É esse valor que vai sendo corrigido ano a ano.</li>
+          <li><strong>Taxa de juros:</strong> quanto o dinheiro rende por ano (ou por mês, se você preferir digitar assim). É só uma simulação: nenhum investimento garante essa taxa.</li>
+          <li><strong>Taxa que atualiza o aporte (opcional):</strong> quanto o seu aporte mensal sobe por ano — por exemplo, o reajuste que você espera no salário. Se deixar em branco, o aporte fica parado.</li>
+          <li><strong>Prazo:</strong> por quantos anos (ou meses) o dinheiro vai ficar rendendo.</li>
+        </ul>
+        <h3>Quando esta calculadora ajuda — e quando não ajuda</h3>
+        <p>Ela ajuda quando você quer ver o efeito do tempo e do aporte subindo, comparar cenários (&quot;e se eu guardar R$ 200 ou R$ 300 por mês?&quot;) e montar um plano que caiba no seu bolso. Ela não serve para prever quanto um investimento vai render de verdade, nem para escolher onde investir. O resultado é uma simulação com as taxas que você digitou, e o rendimento real varia — pode ser maior ou menor.</p>
+        <h3>Perguntas frequentes</h3>
+        <h3>Posso começar com aporte inicial zero?</h3>
+        <p>Sim. A calculadora funciona normalmente com zero no aporte inicial: o resultado vem só dos aportes mensais e dos juros sobre eles.</p>
+        <h3>Qual é a diferença entre a taxa de juros e a taxa que atualiza o aporte?</h3>
+        <p>A taxa de juros rende o saldo que já está guardado. A taxa de atualização só aumenta o valor que você guarda por mês, uma vez por ano. Elas são independentes: você pode simular juros altos com aporte parado, ou juros baixos com aporte subindo.</p>
+        <h3>E se eu não souber qual taxa de juros colocar?</h3>
+        <p>Use um valor só para entender a conta — por exemplo, 10% ao ano — e depois teste outros valores para ver como o resultado muda. A taxa é um exemplo digitado por você, não uma promessa de rendimento.</p>
+        <h3>O resultado é garantido?</h3>
+        <p>Não. Isto é uma simulação educacional. As taxas usadas são exemplos, o rendimento de investimentos varia e não é garantido, e esta página não é recomendação de investimento.</p>
+        <h3>Por que o aporte do último ano é maior que o do primeiro?</h3>
+        <p>Porque a taxa de atualização corrige o aporte uma vez por ano. Se você colocou 5% ao ano, depois de 20 anos o aporte mensal é bem maior que no começo — e a calculadora mostra esse valor no resultado, no campo &quot;aporte mensal no último ano&quot;.</p>
+      </article>
+
 
       <!-- ===== GUIAS ===== -->
-      <section class="guides home-view" id="guias" aria-labelledby="h-guias">
+      <section class="guides" id="guias" aria-labelledby="h-guias">
         <h2 id="h-guias">Guias rápidos, em português simples</h2>
         <p>Antes de calcular, vale entender a ideia por trás de cada conta. Cada guia explica um assunto com exemplos de valores de verdade — sem economês e sem promessa de rendimento.</p>
         <div class="guide-grid">
           <article class="guide-card">
             <span class="g-num">GUIA 01</span>
-            <h3><a href="#guia/juros-compostos">O que são juros compostos?</a></h3>
+            <h3><a href="/guia-juros-compostos">O que são juros compostos?</a></h3>
             <p>O famoso “juros sobre juros”: por que o dinheiro rende cada vez mais rápido com o tempo, com um exemplo de R$ 1.000 que vira R$ 2.593,74.</p>
-            <a class="g-link" href="#guia/juros-compostos">Ler o guia <span aria-hidden="true">→</span></a>
+            <a class="g-link" href="/guia-juros-compostos">Ler o guia <span aria-hidden="true">→</span></a>
           </article>
           <article class="guide-card">
             <span class="g-num">GUIA 02</span>
-            <h3><a href="#guia/aposentadoria">Quanto preciso juntar para me aposentar?</a></h3>
+            <h3><a href="/guia-aposentadoria">Quanto preciso juntar para me aposentar?</a></h3>
             <p>Como transformar a renda mensal que você quer em um valor de capital — e por que a inflação muda essa conta ao longo dos anos.</p>
-            <a class="g-link" href="#guia/aposentadoria">Ler o guia <span aria-hidden="true">→</span></a>
+            <a class="g-link" href="/guia-aposentadoria">Ler o guia <span aria-hidden="true">→</span></a>
           </article>
           <article class="guide-card">
             <span class="g-num">GUIA 03</span>
-            <h3><a href="#guia/meta">Quanto guardar por mês para chegar na minha meta?</a></h3>
+            <h3><a href="/guia-quanto-aportar">Quanto guardar por mês para chegar na minha meta?</a></h3>
             <p>A conta ao contrário: partindo do valor que você quer ter, quanto precisa sair do seu bolso todo mês — e como o prazo muda tudo.</p>
-            <a class="g-link" href="#guia/meta">Ler o guia <span aria-hidden="true">→</span></a>
+            <a class="g-link" href="/guia-quanto-aportar">Ler o guia <span aria-hidden="true">→</span></a>
           </article>
         </div>
       </section>
 
-      <!-- ===== GUIA 1: O QUE SÃO JUROS COMPOSTOS ===== -->
-      <article class="guide-page" id="pagina-juros-compostos" hidden aria-labelledby="h-guia1">
-        <a class="back-link" href="#guias"><span aria-hidden="true">←</span> Voltar para os guias</a>
-        <h1 id="h-guia1">O que são juros compostos?</h1>
-        <p class="guide-lede">Juros compostos são os famosos “juros sobre juros”: o rendimento de cada mês se junta ao seu dinheiro e, no mês seguinte, rende junto com ele. É por isso que, com o tempo, o crescimento acelera — como uma bola de neve descendo a montanha.</p>
-        <p>Nos juros simples, o rendimento é sempre calculado só sobre o valor inicial. Nos juros compostos, ele é calculado sobre <strong>tudo o que já está lá</strong>: o valor inicial mais todos os rendimentos anteriores. A diferença parece pequena no começo, mas fica enorme com o passar dos anos.</p>
-
-        <h2>Um exemplo bem simples</h2>
-        <p>Imagine que você guarda <strong>R$ 1.000,00</strong> rendendo <strong>10% ao ano</strong> e não coloca nem tira mais nada. Veja o que acontece:</p>
-        <div class="guide-table">
-          <div class="table-scroll" style="max-height:none">
-            <table>
-              <thead><tr><th>Depois de</th><th>Saldo</th><th>Você ganhou</th></tr></thead>
-              <tbody>
-                <tr><td>1 ano</td><td>1.100,00</td><td>100,00</td></tr>
-                <tr><td>2 anos</td><td>1.210,00</td><td>210,00</td></tr>
-                <tr><td>3 anos</td><td>1.331,00</td><td>331,00</td></tr>
-                <tr><td>5 anos</td><td>1.610,51</td><td>610,51</td></tr>
-                <tr><td>10 anos</td><td>2.593,74</td><td>1.593,74</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <p>Repare no segundo ano: você ganhou <strong>R$ 110,00</strong>, e não R$ 100,00 como no primeiro. Isso porque os R$ 100,00 do primeiro ano também renderam 10%. É esse “rendimento do rendimento” que faz a curva subir cada vez mais rápido.</p>
-        <p>Se fossem juros simples, seriam sempre R$ 100,00 por ano: em 10 anos, o saldo seria de R$ 2.000,00. Com juros compostos, são <strong>R$ 2.593,74</strong> — quase R$ 600,00 a mais, sem você colocar nenhum real extra.</p>
-
-        <h2>E guardando um pouco todo mês?</h2>
-        <p>Na vida real, quase ninguém guarda um valor uma vez só. O comum é guardar um pouco todo mês — e aí os juros compostos trabalham sobre cada aporte também.</p>
-        <div class="example">
-          <p class="ex-title">Exemplo</p>
-          <p>Guardando <strong>R$ 300,00 por mês</strong>, a <strong>10% ao ano</strong>, durante <strong>20 anos</strong>:</p>
-          <p>Sai do seu bolso: <span class="ex-big">R$ 72.000,00</span></p>
-          <p>Valor final: <span class="ex-big">R$ 215.477,77</span></p>
-          <p>Ou seja: dos R$ 215 mil, <strong>R$ 143.477,77 vieram só dos juros</strong> — mais do que o dobro do que saiu do seu bolso. O tempo fez a maior parte do trabalho.</p>
-        </div>
-
-        <h2>O empurrão do aporte que sobe todo ano</h2>
-        <p>Tem um truque a mais: quando a sua renda sobe, você pode subir junto o valor que guarda por mês. Na primeira calculadora do Faça Contas, o aporte é corrigido uma vez por ano por uma taxa que você escolhe — separada da taxa de juros, que só rende o saldo.</p>
-        <p>No mesmo exemplo acima, se os R$ 300,00 subirem <strong>5% ao ano</strong> (no último ano, o aporte já seria de R$ 758,09 por mês), o valor final sobe para <strong>R$ 306.556,09</strong>. Você colocaria R$ 119.037,43 do bolso ao longo dos 20 anos — e ganharia mais de R$ 91 mil a mais no resultado final, comparado ao aporte parado.</p>
-
-        <h2>Como usar a calculadora</h2>
-        <ol>
-          <li>Digite o <strong>aporte inicial</strong> (o que você já tem guardado, pode ser zero).</li>
-          <li>Digite o <strong>aporte mensal</strong> do primeiro ano.</li>
-          <li>Coloque a <strong>taxa de juros</strong> que você quer simular, ao ano ou ao mês.</li>
-          <li>Se quiser, preencha a <strong>taxa que atualiza o aporte</strong> — por exemplo, o reajuste que você espera no salário.</li>
-          <li>Escolha o <strong>prazo</strong> e veja o resultado, o gráfico e a tabela ano a ano.</li>
-        </ol>
-        <div class="guide-cta">
-          <a class="btn btn-primary" href="#calc1">Calcular meus juros compostos</a>
-          <a class="btn btn-ghost" href="#guias">Ver os outros guias</a>
-        </div>
-        <p class="guide-fonte">As taxas deste guia são exemplos para explicar a conta. Nenhum investimento garante 10% ao ano — rendimento passado ou simulado não é promessa de rendimento futuro.</p>
-      </article>
-
-      <!-- ===== GUIA 2: QUANTO PRECISO PARA ME APOSENTAR ===== -->
-      <article class="guide-page" id="pagina-aposentadoria" hidden aria-labelledby="h-guia2">
-        <a class="back-link" href="#guias"><span aria-hidden="true">←</span> Voltar para os guias</a>
-        <h1 id="h-guia2">Quanto preciso juntar para me aposentar?</h1>
-        <p class="guide-lede">A ideia de “viver de renda” é simples: juntar um capital grande o bastante para que só o rendimento mensal dele pague as suas contas, sem precisar mexer no valor principal. A pergunta é: grande quanto?</p>
-
-        <h2>A conta, em palavras</h2>
-        <p>A conta é uma divisão: <strong>capital necessário = renda mensal que você quer ÷ taxa de rendimento do mês</strong>. Se o seu dinheiro rende 10% ao ano, isso dá mais ou menos 0,8% ao mês (0,7974%, para ser exato). Então cada R$ 1.000,00 de renda mensal “custam” cerca de R$ 125 mil de capital.</p>
-        <div class="example">
-          <p class="ex-title">Exemplo</p>
-          <p>Você quer uma renda de <strong>R$ 3.000,00 por mês</strong>, com rendimento de <strong>10% ao ano</strong>:</p>
-          <p><span class="ex-big">R$ 3.000,00 ÷ 0,7974% ≈ R$ 376.216,10</span></p>
-          <p>Com um capital de mais ou menos R$ 376 mil rendendo 10% ao ano, o rendimento de cada mês seria de uns R$ 3.000,00 — e o capital continuaria lá, rendendo de novo no mês seguinte.</p>
-        </div>
-        <p>Para você ter uma noção de outros valores, sempre com rendimento de 10% ao ano:</p>
-        <div class="guide-table">
-          <div class="table-scroll" style="max-height:none">
-            <table>
-              <thead><tr><th>Renda desejada</th><th>Capital necessário</th></tr></thead>
-              <tbody>
-                <tr><td>R$ 2.000,00 por mês</td><td>250.810,73</td></tr>
-                <tr><td>R$ 3.000,00 por mês</td><td>376.216,10</td></tr>
-                <tr><td>R$ 5.000,00 por mês</td><td>627.026,83</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <h2>O detalhe que muda tudo: a inflação</h2>
-        <p>Tem um problema nessa conta: ela vale para <strong>hoje</strong>. Daqui a 20 anos, R$ 3.000,00 não vão comprar as mesmas coisas que compram agora, porque os preços sobem com a inflação.</p>
-        <p>Com uma inflação de <strong>4,5% ao ano</strong> (um exemplo próximo do IPCA de vários anos), para ter daqui a 20 anos o mesmo poder de compra dos R$ 3.000,00 de hoje, você precisaria receber <strong>R$ 7.235,14 por mês</strong>. E o capital necessário para essa renda sobe junto: cerca de <strong>R$ 907.325,64</strong>.</p>
-        <p>É por isso que a calculadora de aposentadoria do Faça Contas tem dois campos separados: a <strong>taxa de rendimento</strong>, que faz o capital crescer e paga a renda, e a <strong>taxa de inflação (IPCA)</strong>, que só corrige a sua meta ao longo do prazo. Ela mostra a sua meta já corrigida e o capital necessário para atingi-la.</p>
-
-        <h2>E como chegar nesse capital?</h2>
-        <p>Juntando um pouco todo mês, com os juros compostos trabalhando junto. Outro exemplo: começando com <strong>R$ 10.000,00</strong> e guardando <strong>R$ 500,00 por mês</strong> durante <strong>25 anos</strong>, a 10% ao ano, você chegaria a um capital de <strong>R$ 725.009,51</strong> — que, na mesma taxa, pagaria uma renda estimada de <strong>R$ 5.781,33 por mês</strong>.</p>
-        <p>Não existe um número único de “quanto preciso”: ele depende da renda que você quer, do prazo que você tem e das taxas que você digita. O papel da calculadora é mostrar esse número com as suas próprias premissas, para você ajustar o plano — aportar um pouco mais, dar mais tempo, ou rever a meta.</p>
-
-        <h2>Como usar a calculadora</h2>
-        <ol>
-          <li>Digite o <strong>aporte inicial</strong> e o <strong>aporte mensal</strong> que você consegue guardar.</li>
-          <li>Coloque a <strong>taxa de rendimento anual</strong> que você quer simular.</li>
-          <li>Coloque a <strong>taxa de inflação anual (IPCA)</strong> — ela só corrige a meta.</li>
-          <li>Escolha o <strong>prazo</strong> e digite a <strong>meta de renda mensal</strong>, em valores de hoje.</li>
-          <li>Veja o capital projetado, a renda estimada e se a meta é atingida.</li>
-        </ol>
-        <div class="guide-cta">
-          <a class="btn btn-primary" href="#calc2">Calcular minha aposentadoria</a>
-          <a class="btn btn-ghost" href="#guias">Ver os outros guias</a>
-        </div>
-        <p class="guide-fonte">As taxas deste guia são exemplos para explicar a conta. Rendimento de investimento varia e não é garantido — esta página é educacional e não é recomendação de investimento.</p>
-      </article>
-
-      <!-- ===== GUIA 3: QUANTO GUARDAR POR MÊS ===== -->
-      <article class="guide-page" id="pagina-meta" hidden aria-labelledby="h-guia3">
-        <a class="back-link" href="#guias"><span aria-hidden="true">←</span> Voltar para os guias</a>
-        <h1 id="h-guia3">Quanto guardar por mês para chegar na minha meta?</h1>
-        <p class="guide-lede">Muita gente não começa pelo aporte — começa pelo sonho: “quero ter R$ 100 mil”, “quero a entrada do apartamento”, “quero um carro sem financiamento”. Esta é a conta ao contrário: você diz onde quer chegar, e ela descobre quanto precisa sair do seu bolso todo mês.</p>
-
-        <h2>Um exemplo com números de verdade</h2>
-        <div class="example">
-          <p class="ex-title">Exemplo</p>
-          <p>Meta: <strong>R$ 100.000,00</strong> em <strong>10 anos</strong>, rendendo <strong>10% ao ano</strong>, começando do zero.</p>
-          <p>Você precisaria guardar: <span class="ex-big">R$ 500,34 por mês</span></p>
-          <p>Desses R$ 100 mil, <strong>R$ 60.040,87 saem do seu bolso</strong> e <strong>R$ 39.959,13 vêm dos juros</strong>. Quase 40% da meta é o tempo trabalhando por você.</p>
-        </div>
-
-        <h2>O prazo muda tudo</h2>
-        <p>Para a mesma meta de R$ 100.000,00, a 10% ao ano, veja como o aporte mensal muda conforme o tempo que você tem:</p>
-        <div class="guide-table">
-          <div class="table-scroll" style="max-height:none">
-            <table>
-              <thead><tr><th>Prazo</th><th>Aporte por mês</th><th>Sai do seu bolso</th></tr></thead>
-              <tbody>
-                <tr><td>5 anos</td><td>1.306,14</td><td>78.368,65</td></tr>
-                <tr><td>10 anos</td><td>500,34</td><td>60.040,87</td></tr>
-                <tr><td>20 anos</td><td>139,23</td><td>33.414,12</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <p>Em 20 anos, você coloca só R$ 33.414,12 do bolso e os juros completam o resto: <strong>R$ 66.585,88</strong>. Quanto antes você começa, menos precisa guardar por mês — o prazo é o maior aliado de quem está começando.</p>
-
-        <h2>Começar com um valor guardado ajuda bastante</h2>
-        <p>Se você já tem algum dinheiro guardado, ele rende durante todo o prazo e diminui o aporte mensal. No exemplo dos R$ 100 mil em 10 anos, um <strong>aporte inicial de R$ 10.000,00</strong> vira R$ 25.937,42 sozinho — e o aporte necessário cai de R$ 500,34 para <strong>R$ 370,57 por mês</strong>.</p>
-        <p>E se o valor por mês ficar alto demais para o seu orçamento? Você tem três saídas honestas: <strong>aumentar o prazo</strong>, <strong>ajustar a meta</strong> ou <strong>começar com o que dá e subir o aporte depois</strong>. A calculadora mostra o efeito de cada escolha na hora, para você montar um plano que caiba na sua vida real.</p>
-
-        <h2>Como usar a calculadora</h2>
-        <ol>
-          <li>Digite a sua <strong>meta</strong>: quanto você quer ter no final.</li>
-          <li>Se já tiver algo guardado, coloque no <strong>aporte inicial</strong>.</li>
-          <li>Coloque a <strong>taxa de rendimento anual</strong> que você quer simular.</li>
-          <li>Escolha o <strong>prazo</strong>.</li>
-          <li>Se você já guarda algum valor hoje, preencha o campo de comparação: a calculadora diz se o seu ritmo atual chega na meta ou quanto falta por mês.</li>
-        </ol>
-        <div class="guide-cta">
-          <a class="btn btn-primary" href="#calc3">Descobrir quanto aportar</a>
-          <a class="btn btn-ghost" href="#guias">Ver os outros guias</a>
-        </div>
-        <p class="guide-fonte">As taxas deste guia são exemplos para explicar a conta. Nenhum rendimento é garantido — esta página é educacional e não é recomendação de investimento.</p>
-      </article>
-
-      <!-- ===== SOBRE ===== -->
-      <article class="guide-page" id="pagina-sobre" hidden aria-labelledby="h-sobre">
-        <a class="back-link" href="#calculadoras"><span aria-hidden="true">←</span> Voltar para as calculadoras</a>
-        <h1 id="h-sobre">Sobre o Faça Contas</h1>
-        <p class="guide-lede">O Faça Contas é um site gratuito com calculadoras de investimento, matemática e estudo — feitas para quem está começando. A ideia é simples: ajudar você a entender, com números e exemplos em português simples, quanto o seu dinheiro pode render e quanto você precisa guardar para chegar onde quer.</p>
-        <p>Não precisa de cadastro, não precisa baixar nada e não precisa entender de economia para usar. Você digita os valores, vê o resultado na hora e pode mudar os números quantas vezes quiser para testar cenários diferentes.</p>
-
-        <h2>O que você encontra aqui</h2>
-        <p>O site tem hoje <strong>três calculadoras</strong>:</p>
-        <ul>
-          <li><strong>Juros compostos com aporte corrigido todo ano</strong> — mostra quanto um valor inicial cresce com aportes mensais, quando o aporte também sobe todo ano por uma taxa separada da taxa de juros.</li>
-          <li><strong>Aposentadoria e renda passiva</strong> — projeta o capital que você pode juntar, a renda mensal que ele pode pagar e quanto capital a sua meta de renda exige, com a meta corrigida pela inflação.</li>
-          <li><strong>Quanto aportar para chegar na meta</strong> — a conta ao contrário: você diz quanto quer ter no final e ela mostra quanto precisa guardar por mês.</li>
-        </ul>
-        <p>E tem também <strong>três guias rápidos</strong>, em português simples, que explicam a ideia por trás de cada calculadora, com exemplos de valores de verdade:</p>
-        <ul>
-          <li><a href="#guia/juros-compostos">O que são juros compostos?</a></li>
-          <li><a href="#guia/aposentadoria">Quanto preciso juntar para me aposentar?</a></li>
-          <li><a href="#guia/meta">Quanto guardar por mês para chegar na minha meta?</a></li>
-        </ul>
-
-        <h2>Para quem é</h2>
-        <p>Para quem está começando a guardar dinheiro, para quem já investe e quer simular cenários, e para quem só quer entender melhor como juros, prazo e aportes mensais se combinam — sem economês e sem promessa de rendimento fácil.</p>
-
-        <h2>Como funciona</h2>
-        <p>Todos os cálculos acontecem <strong>no seu próprio navegador</strong>, com os valores que você digita. O que você digita fica só no seu aparelho e não é enviado para nenhum servidor. Os campos de aporte inicial, aporte mensal, prazo e taxa de rendimento são compartilhados entre as calculadoras, para você não precisar digitar tudo de novo a cada simulação.</p>
-
-        <h2>O que este site não é</h2>
-        <p>O Faça Contas é uma ferramenta <strong>educacional</strong>. As taxas que aparecem nas calculadoras são exemplos digitados por você, e os resultados são estimativas matemáticas — não são garantia nem promessa de rendimento. Este site <strong>não é recomendação de investimento</strong> e não substitui a orientação de um profissional habilitado para o seu caso.</p>
-
-        <h2>Contato</h2>
-        <p>Encontrou um erro, tem uma sugestão de calculadora ou de guia novo? Entre em contato pelo e-mail: <a href="mailto:contato@facacontas.com.br"><strong>contato@facacontas.com.br</strong></a>.</p>
-        <p>Enquanto isso, você pode conhecer também a nossa <a href="#privacidade">Política de Privacidade</a>, que explica de forma simples como tratamos as informações de quem usa o site.</p>
-
-        <div class="guide-cta">
-          <a class="btn btn-primary" href="#calculadoras">Ir para as calculadoras</a>
-          <a class="btn btn-ghost" href="#guias">Ver os guias</a>
-        </div>
-      </article>
-
-      <!-- ===== POLÍTICA DE PRIVACIDADE ===== -->
-      <article class="guide-page" id="pagina-privacidade" hidden aria-labelledby="h-privacidade">
-        <a class="back-link" href="#calculadoras"><span aria-hidden="true">←</span> Voltar para as calculadoras</a>
-        <h1 id="h-privacidade">Política de Privacidade</h1>
-        <p class="guide-lede">Esta página explica, em português simples, como o Faça Contas trata as informações de quem usa o site, de acordo com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018). Última atualização: dezembro de 2026.</p>
-
-        <h2>1. Quais dados coletamos</h2>
-        <p>O Faça Contas <strong>não pede cadastro</strong>, não pede nome, e-mail, CPF ou qualquer dado pessoal para você usar as calculadoras e ler os guias.</p>
-        <p>Os valores que você digita nas calculadoras (aporte inicial, aporte mensal, taxas, prazos e metas) são usados apenas para fazer a conta na hora, <strong>no seu próprio navegador</strong>. Eles não são enviados para servidores do Faça Contas, não são salvos por nós e não são compartilhados com ninguém.</p>
-        <p>Se um dia você entrar em contato por e-mail, usaremos o seu endereço e a sua mensagem apenas para responder — e para nada mais.</p>
-
-        <h2>2. Cookies e tecnologias parecidas</h2>
-        <p>Atualmente, o Faça Contas não usa cookies próprios para rastrear quem visita o site, criar perfis ou mostrar propaganda personalizada.</p>
-        <p>O seu navegador pode guardar apenas preferências simples de uso da página, como o tema claro ou escuro, quando essa função estiver ativa no seu aparelho. Isso fica só no seu dispositivo.</p>
-
-        <h2>3. Anúncios</h2>
-        <p><strong>Importante:</strong> hoje o Faça Contas <strong>não exibe anúncios</strong>. O trecho abaixo só passa a valer se e quando os anúncios forem ativados no site.</p>
-        <p>Se os anúncios forem ativados, eles poderão ser exibidos pelo Google AdSense ou por parceiros de publicidade. Nesses casos, o Google e seus parceiros podem usar cookies para exibir anúncios com base nas suas visitas a este e a outros sites, e para medir o desempenho dos anúncios.</p>
-        <p>Você pode desativar a publicidade personalizada a qualquer momento nas configurações de anúncios da sua conta Google, e pode bloquear ou apagar cookies nas configurações do seu navegador. Se os anúncios forem ativados, esta política será atualizada antes, com as informações completas.</p>
-
-        <h2>4. Links para outros sites</h2>
-        <p>O Faça Contas pode ter links para sites de terceiros. Ao clicar e sair do nosso site, a privacidade passa a ser regida pela política daquele outro site, que não controlamos. Vale a pena ler a política de privacidade de qualquer site que você visitar.</p>
-
-        <h2>5. Seus direitos (LGPD)</h2>
-        <p>Pela LGPD, você tem direito a saber quais dados pessoais seus uma empresa guarda, pedir acesso, correção ou exclusão, e revogar um consentimento que tenha dado. Como o Faça Contas não coleta nem guarda dados pessoais dos visitantes das calculadoras, na prática não há um cadastro seu para acessar ou apagar aqui.</p>
-        <p>Se você tiver trocado e-mails com a gente e quiser que essas mensagens sejam apagadas, é só pedir pelo e-mail de contato abaixo.</p>
-
-        <h2>6. Crianças e adolescentes</h2>
-        <p>O conteúdo do Faça Contas é educacional e aberto a todos, mas as calculadoras foram pensadas para adultos que estão planejando suas finanças. Não coletamos intencionalmente dados de crianças ou adolescentes.</p>
-
-        <h2>7. Mudanças nesta política</h2>
-        <p>Se esta política mudar — por exemplo, se os anúncios forem ativados ou se uma nova calculadora precisar de algum recurso diferente —, a nova versão será publicada nesta mesma página, com a data de atualização no topo.</p>
-
-        <h2>8. Contato</h2>
-        <p>Dúvidas sobre esta política ou sobre privacidade no Faça Contas? Escreva para: <a href="mailto:contato@facacontas.com.br"><strong>contato@facacontas.com.br</strong></a>.</p>
-
-        <div class="guide-cta">
-          <a class="btn btn-primary" href="#calculadoras">Ir para as calculadoras</a>
-          <a class="btn btn-ghost" href="#sobre">Conhecer o Faça Contas</a>
-        </div>
-      </article>
+      
 
       <footer>
         <div class="foot-brand"><span class="brand-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg></span> Faça Contas</div>
         <nav class="foot-links" aria-label="Páginas do site">
-          <a href="#sobre">Sobre</a>
-          <a href="#privacidade">Política de Privacidade</a>
-          <a href="#guias">Guias rápidos</a>
-          <a href="#calculadoras">Calculadoras</a>
-          <a href="data:application/octet-stream;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCEtLQogIE1hcGEgZG8gc2l0ZSDigJQgRmHDp2EgQ29udGFzCiAgRG9tw61uaW8gb2ZpY2lhbDogaHR0cHM6Ly9mYWNhY29udGFzLmNvbS5ici8KICBDb21vIHVzYXI6IGRlcG9pcyBkZSByZWdpc3RyYXIgbyBkb23DrW5pbyBlIGhvc3BlZGFyIG8gc2l0ZSwgY29waWUgZXN0ZQogIGFycXVpdm8gcGFyYSBhIHJhaXogZG8gZG9tw61uaW8gY29tbyAvc2l0ZW1hcC54bWwgKGp1bnRvIGRvIHJvYm90cy50eHQpCiAgZSBlbnZpZSBvIGVuZGVyZcOnbyBodHRwczovL2ZhY2Fjb250YXMuY29tLmJyL3NpdGVtYXAueG1sIG5vCiAgR29vZ2xlIFNlYXJjaCBDb25zb2xlIChtZW51IFNpdGVtYXBzKS4KICBBcyBww6FnaW5hcyBkZSBndWlhLCBTb2JyZSBlIFByaXZhY2lkYWRlIGhvamUgYWJyZW0gcG9yIMOibmNvcmEgKCMpIGRlbnRybwogIGRhIHDDoWdpbmEgcHJpbmNpcGFsLCBwb3IgaXNzbyBhcGFyZWNlbSBhYmFpeG8gY29tIG8gIyBjb3JyZXNwb25kZW50ZS4KICDDmmx0aW1hIGF0dWFsaXphw6fDo286IDIwMjYtMTItMDUKLS0+Cjx1cmxzZXQgeG1sbnM9Imh0dHA6Ly93d3cuc2l0ZW1hcHMub3JnL3NjaGVtYXMvc2l0ZW1hcC8wLjkiPgogIDx1cmw+CiAgICA8bG9jPmh0dHBzOi8vZmFjYWNvbnRhcy5jb20uYnIvPC9sb2M+CiAgICA8bGFzdG1vZD4yMDI2LTEyLTA1PC9sYXN0bW9kPgogICAgPGNoYW5nZWZyZXE+d2Vla2x5PC9jaGFuZ2VmcmVxPgogICAgPHByaW9yaXR5PjEuMDwvcHJpb3JpdHk+CiAgPC91cmw+CiAgPHVybD4KICAgIDxsb2M+aHR0cHM6Ly9mYWNhY29udGFzLmNvbS5ici8jY2FsYzE8L2xvYz4KICAgIDxsYXN0bW9kPjIwMjYtMTItMDU8L2xhc3Rtb2Q+CiAgICA8Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPgogICAgPHByaW9yaXR5PjAuOTwvcHJpb3JpdHk+CiAgPC91cmw+CiAgPHVybD4KICAgIDxsb2M+aHR0cHM6Ly9mYWNhY29udGFzLmNvbS5ici8jY2FsYzI8L2xvYz4KICAgIDxsYXN0bW9kPjIwMjYtMTItMDU8L2xhc3Rtb2Q+CiAgICA8Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPgogICAgPHByaW9yaXR5PjAuOTwvcHJpb3JpdHk+CiAgPC91cmw+CiAgPHVybD4KICAgIDxsb2M+aHR0cHM6Ly9mYWNhY29udGFzLmNvbS5ici8jY2FsYzM8L2xvYz4KICAgIDxsYXN0bW9kPjIwMjYtMTItMDU8L2xhc3Rtb2Q+CiAgICA8Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPgogICAgPHByaW9yaXR5PjAuOTwvcHJpb3JpdHk+CiAgPC91cmw+CiAgPHVybD4KICAgIDxsb2M+aHR0cHM6Ly9mYWNhY29udGFzLmNvbS5ici8jZ3VpYXM8L2xvYz4KICAgIDxsYXN0bW9kPjIwMjYtMTItMDU8L2xhc3Rtb2Q+CiAgICA8Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPgogICAgPHByaW9yaXR5PjAuODwvcHJpb3JpdHk+CiAgPC91cmw+CiAgPHVybD4KICAgIDxsb2M+aHR0cHM6Ly9mYWNhY29udGFzLmNvbS5ici8jZ3VpYS9qdXJvcy1jb21wb3N0b3M8L2xvYz4KICAgIDxsYXN0bW9kPjIwMjYtMTItMDU8L2xhc3Rtb2Q+CiAgICA8Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPgogICAgPHByaW9yaXR5PjAuODwvcHJpb3JpdHk+CiAgPC91cmw+CiAgPHVybD4KICAgIDxsb2M+aHR0cHM6Ly9mYWNhY29udGFzLmNvbS5ici8jZ3VpYS9hcG9zZW50YWRvcmlhPC9sb2M+CiAgICA8bGFzdG1vZD4yMDI2LTEyLTA1PC9sYXN0bW9kPgogICAgPGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT4KICAgIDxwcmlvcml0eT4wLjg8L3ByaW9yaXR5PgogIDwvdXJsPgogIDx1cmw+CiAgICA8bG9jPmh0dHBzOi8vZmFjYWNvbnRhcy5jb20uYnIvI2d1aWEvbWV0YTwvbG9jPgogICAgPGxhc3Rtb2Q+MjAyNi0xMi0wNTwvbGFzdG1vZD4KICAgIDxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+CiAgICA8cHJpb3JpdHk+MC44PC9wcmlvcml0eT4KICA8L3VybD4KICA8dXJsPgogICAgPGxvYz5odHRwczovL2ZhY2Fjb250YXMuY29tLmJyLyNzb2JyZTwvbG9jPgogICAgPGxhc3Rtb2Q+MjAyNi0xMi0wNTwvbGFzdG1vZD4KICAgIDxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+CiAgICA8cHJpb3JpdHk+MC42PC9wcmlvcml0eT4KICA8L3VybD4KICA8dXJsPgogICAgPGxvYz5odHRwczovL2ZhY2Fjb250YXMuY29tLmJyLyNwcml2YWNpZGFkZTwvbG9jPgogICAgPGxhc3Rtb2Q+MjAyNi0xMi0wNTwvbGFzdG1vZD4KICAgIDxjaGFuZ2VmcmVxPnllYXJseTwvY2hhbmdlZnJlcT4KICAgIDxwcmlvcml0eT4wLjU8L3ByaW9yaXR5PgogIDwvdXJsPgo8L3VybHNldD4K">Mapa do site</a>
+          <a href="/sobre">Sobre</a>
+          <a href="/privacidade">Política de Privacidade</a>
+          <a href="/#guias">Guias rápidos</a>
+          <a href="/#calc1">Calculadoras</a>
+          <a href="/sitemap.xml">Mapa do site</a>
+          <a href="mailto:contato@facacontas.com.br">contato@facacontas.com.br</a>
         </nav>
         <p>Simulação educacional: as taxas são exemplos e os resultados são estimativas matemáticas, não promessas de rendimento. Esta página não é recomendação de investimento.</p>
         <p>Todos os cálculos acontecem no seu navegador, com os valores que você digita.</p>
       </footer>
     </main>
-
-    <script>
-    /* ================= CALCULADORAS ================= */
-    (function () {
-      "use strict";
-      var fmtBRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
-      var fmtPct = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-
-      function $(id) { return document.getElementById(id); }
-
-      /* Lê um campo em formato brasileiro: "20.000", "6.484", "4,5", "10". */
-      function parseBR(str) {
-        if (str == null) return 0;
-        var s = String(str).replace(/[^\d.,-]/g, "");
-        if (!s) return 0;
-        if (s.indexOf(",") >= 0) {
-          /* vírgula é o decimal; pontos são milhar */
-          s = s.replace(/\./g, "").replace(",", ".");
-        } else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) {
-          /* sem vírgula e grupos de 3 dígitos: pontos são milhar ("20.000" = 20000) */
-          s = s.replace(/\./g, "");
-        }
-        var v = parseFloat(s);
-        return isFinite(v) ? v : 0;
-      }
-      function val(id) { return parseBR($(id).value); }
-      function money(v) { return fmtBRL.format(isFinite(v) ? v : 0); }
-      var fmtNum = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      function tableMoney(v) { return fmtNum.format(isFinite(v) ? v : 0); }
-      function monthlyRate(annualPct) { return Math.pow(1 + annualPct / 100, 1 / 12) - 1; }
-
-      /* Reformata o campo ao sair dele, sem atrapalhar a digitação. */
-      function attachFormat(id, decimals) {
-        var el = $(id);
-        el.addEventListener("blur", function () {
-          var v = parseBR(el.value);
-          if (!el.value.trim()) return;
-          el.value = new Intl.NumberFormat("pt-BR", {
-            minimumFractionDigits: decimals, maximumFractionDigits: decimals
-          }).format(v);
-        });
-      }
-      ["c1-inicial", "c1-mensal", "c2-inicial", "c2-mensal", "c2-meta", "c3-inicial", "c3-meta", "c3-mensal-atual"].forEach(function (id) { attachFormat(id, 2); });
-      ["c1-taxa", "c1-correcao", "c2-taxa", "c2-rendimento", "c3-rendimento"].forEach(function (id) { attachFormat(id, 0); });
-
-      /* ---------- 1. Juros compostos com aporte corrigido todo ano ----------
-         Duas taxas separadas:
-         - taxa de juros (c1-taxa): só rende o saldo e continua
-           sincronizada com as outras calculadoras;
-         - taxa que atualiza o aporte (c1-correcao): taxa anual própria,
-           só desta calculadora, que não rende nada — a cada 12 meses
-           completos, o aporte passa a ser aporte × (1 + correção). */
-      function calc1() {
-        var inicial = Math.max(0, val("c1-inicial"));
-        var mensalBase = Math.max(0, val("c1-mensal"));
-        var taxa = val("c1-taxa");
-        var periodoEl = $("c1-taxa-periodo");
-        var isAnnual = !periodoEl || periodoEl.value === "ano";
-        var i = isAnnual ? monthlyRate(taxa) : taxa / 100;
-        var correcaoAnual = Math.max(0, val("c1-correcao")) / 100;
-        var prazoVal = Math.max(0, Math.round(val("c1-prazo")));
-        var meses = $("c1-prazo-unidade").value === "anos" ? prazoVal * 12 : prazoVal;
-
-        var saldo = inicial, investido = inicial, aporteAtual = mensalBase;
-        var yearly = [{ ano: 0, aporte: mensalBase, investido: investido, juros: 0, saldo: saldo }];
-        for (var m = 1; m <= meses; m++) {
-          aporteAtual = mensalBase * Math.pow(1 + correcaoAnual, Math.floor((m - 1) / 12));
-          saldo = saldo * (1 + i) + aporteAtual;
-          investido += aporteAtual;
-          if (m % 12 === 0 || m === meses) {
-            yearly.push({ ano: Math.ceil(m / 12), aporte: aporteAtual, investido: investido, juros: saldo - investido, saldo: saldo });
-          }
-        }
-        $("r1-final").textContent = money(saldo);
-        $("r1-investido").textContent = money(investido);
-        $("r1-juros").textContent = money(saldo - investido);
-        $("r1-aporte-final").textContent = meses > 0 ? money(aporteAtual) + " por mês" : "—";
-
-        var tb = $("t1-body"), rows = "";
-        yearly.forEach(function (r) {
-          rows += "<tr><td>" + r.ano + "</td><td>" + tableMoney(r.aporte) + "</td><td>" + tableMoney(r.investido) + "</td><td>" + tableMoney(r.juros) + "</td><td>" + tableMoney(r.saldo) + "</td></tr>";
-        });
-        tb.innerHTML = rows;
-        drawChart(yearly, "chart1");
-      }
-
-      function compactBRL(v) {
-        if (v >= 1000000) return "R$ " + (v / 1000000).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " mi";
-        if (v >= 1000) return "R$ " + Math.round(v / 1000) + " mil";
-        return "R$ " + Math.round(v);
-      }
-
-      function drawChart(yearly, boxId) {
-        var box = $(boxId || "chart1");
-        if (!yearly.length) { box.innerHTML = ""; return; }
-        var cs = getComputedStyle(document.documentElement);
-        function cv(name, fallback) { var x = cs.getPropertyValue(name).trim(); return x || fallback; }
-        var gridColor = cv("--chart-grid", "#232839"), labelColor = cv("--chart-label", "#79819a"),
-            saldoColor = cv("--chart-saldo", "#7cbc54"), invColor = cv("--chart-investido", "#e0568a"),
-            areaColor = cv("--chart-area", "rgba(124,188,84,.13)"), mutedColor = cv("--muted", "#a7aec2");
-        var W = 640, H = 330, L = 90, R = 14, T = 14, B = 34;
-        var iw = W - L - R, ih = H - T - B;
-        var maxY = 0, maxX = 0;
-        yearly.forEach(function (r) { if (r.saldo > maxY) maxY = r.saldo; if (r.ano > maxX) maxX = r.ano; });
-        if (maxY <= 0) maxY = 1;
-        if (maxX <= 0) maxX = 1;
-        function X(a) { return L + (a / maxX) * iw; }
-        function Y(v) { return T + ih - (v / maxY) * ih; }
-
-        var grid = "", ylabels = "", xlabels = "";
-        for (var g = 0; g <= 4; g++) {
-          var gv = maxY * g / 4, gy = Y(gv);
-          grid += '<line x1="' + L + '" y1="' + gy + '" x2="' + (W - R) + '" y2="' + gy + '" stroke="' + gridColor + '" stroke-width="1"/>';
-          ylabels += '<text x="' + (L - 8) + '" y="' + (gy + 4) + '" fill="' + labelColor + '" font-size="11" text-anchor="end" font-family="JetBrains Mono, monospace">' + compactBRL(gv) + "</text>";
-        }
-        var step = Math.max(1, Math.ceil(maxX / 6));
-        for (var a = 0; a <= maxX; a += step) {
-          xlabels += '<text x="' + X(a) + '" y="' + (H - 10) + '" fill="' + labelColor + '" font-size="11.5" text-anchor="middle" font-family="JetBrains Mono, monospace">' + a + "</text>";
-        }
-        xlabels += '<text x="' + (L + iw / 2) + '" y="' + (H - 10) + '" fill="transparent" font-size="1">anos</text>';
-
-        function pts(key) {
-          return yearly.map(function (r) { return X(r.ano).toFixed(1) + "," + Y(r[key]).toFixed(1); }).join(" ");
-        }
-        var area = "M" + yearly.map(function (r) { return X(r.ano).toFixed(1) + "," + Y(r.saldo).toFixed(1); }).join(" L")
-          + " L" + X(maxX).toFixed(1) + "," + Y(0) + " L" + X(0) + "," + Y(0) + " Z";
-
-        box.innerHTML =
-          '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Gráfico do saldo crescendo ano a ano">' +
-          grid + ylabels + xlabels +
-          '<path d="' + area + '" fill="' + areaColor + '"/>' +
-          '<polyline points="' + pts("investido") + '" fill="none" stroke="' + invColor + '" stroke-width="2"/>' +
-          '<polyline points="' + pts("saldo") + '" fill="none" stroke="' + saldoColor + '" stroke-width="2.4"/>' +
-          '<text x="' + (W - R) + '" y="' + (T + 4) + '" fill="' + mutedColor + '" font-size="11.5" text-anchor="end">ano →</text>' +
-          "</svg>";
-      }
-
-      /* ---------- 2. Aposentadoria e renda passiva ----------
-         Rendimento e inflação separados:
-         - rendimento anual: faz o capital crescer e paga a renda mensal;
-         - inflação (IPCA): só corrige a meta de renda ao longo do prazo. */
-      function calc2() {
-        var inicial = Math.max(0, val("c2-inicial"));
-        var mensal = Math.max(0, val("c2-mensal"));
-        var i = monthlyRate(val("c2-rendimento"));
-        var ipcaAnual = val("c2-taxa") / 100;
-        var prazoVal2 = Math.max(0, Math.round(val("c2-prazo")));
-        var unidade2 = $("c2-prazo-unidade") ? $("c2-prazo-unidade").value : "anos";
-        var n = unidade2 === "anos" ? prazoVal2 * 12 : prazoVal2;
-        var anos = n / 12;
-        var meta = Math.max(0, val("c2-meta"));
-        var metaCorrigida = meta * Math.pow(1 + ipcaAnual, anos);
-
-        var capital;
-        if (Math.abs(i) < 1e-12) capital = inicial + mensal * n;
-        else {
-          var f = Math.pow(1 + i, n);
-          capital = inicial * f + mensal * ((f - 1) / i);
-        }
-        var renda = capital * i;
-        var necessario = Math.abs(i) < 1e-12 ? Infinity : metaCorrigida / i;
-
-        $("r2-capital").textContent = money(capital);
-        $("r2-renda").textContent = money(renda) + " por mês";
-        $("r2-meta-corrigida").textContent = meta > 0 ? money(metaCorrigida) + " por mês" : "—";
-        $("r2-necessario").textContent = meta <= 0 ? "—" : (isFinite(necessario) ? money(necessario) : "— (rendimento zero)");
-
-        var st = $("r2-status");
-        if (meta <= 0) {
-          st.className = "status-line";
-          st.textContent = "Digite uma meta de renda mensal para ver se ela é atingida.";
-        } else if (Math.abs(i) < 1e-12) {
-          st.className = "status-line miss";
-          st.textContent = "Com rendimento zero, o capital não gera renda mensal. Digite uma taxa de rendimento anual para calcular a renda e o capital necessário para a meta corrigida de " + money(metaCorrigida) + " por mês.";
-        } else if (renda >= metaCorrigida) {
-          st.className = "status-line ok";
-          st.textContent = "Meta atingida: a renda estimada de " + money(renda) + " por mês passa a sua meta corrigida pela inflação de " + money(metaCorrigida) + " por mês (meta de hoje: " + money(meta) + "), sobrando " + money(renda - metaCorrigida) + " por mês.";
-        } else {
-          st.className = "status-line miss";
-          st.textContent = "Meta não atingida: a renda estimada é " + money(renda) + " por mês e faltam " + money(metaCorrigida - renda) + " por mês para a meta corrigida pela inflação de " + money(metaCorrigida) + " por mês (meta de hoje: " + money(meta) + "). Em capital, faltam " + (isFinite(necessario) ? money(necessario - capital) : "—") + " para chegar ao necessário.";
-        }
-      }
-
-      /* ---------- 3. Calculadora reversa — quanto aportar para a meta ----------
-         Resolve o aporte mensal (PMT) a partir da meta final:
-         meta = inicial × (1+i)^n + PMT × [((1+i)^n − 1) ÷ i]
-         PMT  = (meta − inicial × (1+i)^n) × i ÷ ((1+i)^n − 1)
-         Se i = 0: PMT = (meta − inicial) ÷ n. */
-      function calc3() {
-        var inicial = Math.max(0, val("c3-inicial"));
-        var meta = Math.max(0, val("c3-meta"));
-        var i = monthlyRate(val("c3-rendimento"));
-        var prazoVal3 = Math.max(0, Math.round(val("c3-prazo")));
-        var unidade3 = $("c3-prazo-unidade") ? $("c3-prazo-unidade").value : "anos";
-        var n = unidade3 === "anos" ? prazoVal3 * 12 : prazoVal3;
-        var mensalAtualEl = $("c3-mensal-atual");
-        var mensalAtual = mensalAtualEl ? Math.max(0, val("c3-mensal-atual")) : 0;
-
-        var heroEl = $("r3-mensal"), iniEl = $("r3-inicial-final"), invEl = $("r3-investido"), jurosEl = $("r3-juros"), st = $("r3-status");
-        if (!heroEl) return;
-
-        if (meta <= 0) {
-          heroEl.textContent = "—";
-          iniEl.textContent = "—";
-          invEl.textContent = "—";
-          jurosEl.textContent = "—";
-          st.className = "status-line";
-          st.textContent = "Digite a sua meta, o prazo e a taxa para ver quanto aportar por mês.";
-          return;
-        }
-        if (n <= 0) {
-          heroEl.textContent = "—";
-          iniEl.textContent = money(inicial);
-          invEl.textContent = "—";
-          jurosEl.textContent = "—";
-          st.className = "status-line miss";
-          st.textContent = "Digite um prazo maior que zero para calcular o aporte mensal necessário para chegar a " + money(meta) + ".";
-          return;
-        }
-
-        var f = Math.pow(1 + i, n);
-        var inicialFinal = inicial * f;
-        var restante = meta - inicialFinal;
-
-        var mensalNecessario;
-        if (restante <= 0) {
-          mensalNecessario = 0;
-        } else if (Math.abs(i) < 1e-12) {
-          mensalNecessario = restante / n;
-        } else {
-          mensalNecessario = restante * i / (f - 1);
-        }
-
-        var totalInvestido = inicial + mensalNecessario * n;
-        var totalJuros = meta - totalInvestido;
-        if (totalJuros < 0) totalJuros = 0;
-
-        heroEl.textContent = mensalNecessario > 0 ? money(mensalNecessario) + " por mês" : money(0) + " por mês";
-        iniEl.textContent = money(inicialFinal);
-        invEl.textContent = money(totalInvestido);
-        jurosEl.textContent = money(totalJuros);
-
-        if (restante <= 0) {
-          st.className = "status-line ok";
-          st.textContent = "Boa notícia: só o seu aporte inicial de " + money(inicial) + ", rendendo nesse prazo, já vira " + money(inicialFinal) + " e passa a sua meta de " + money(meta) + " — você não precisa aportar nada por mês para chegar lá nessas condições.";
-        } else if (mensalAtual > 0) {
-          if (mensalAtual >= mensalNecessario) {
-            st.className = "status-line ok";
-            st.textContent = "Você já está no caminho: aportando " + money(mensalAtual) + " por mês, você passa o necessário de " + money(mensalNecessario) + " por mês e chega na meta de " + money(meta) + " com folga de " + money(mensalAtual - mensalNecessario) + " por mês.";
-          } else {
-            st.className = "status-line miss";
-            st.textContent = "Falta pouco no ritmo: você aporta " + money(mensalAtual) + " por mês, mas para chegar a " + money(meta) + " nesse prazo precisa de " + money(mensalNecessario) + " por mês — faltam " + money(mensalNecessario - mensalAtual) + " por mês.";
-          }
-        } else {
-          st.className = "status-line";
-          st.textContent = "Para chegar a " + money(meta) + " em " + (unidade3 === "anos" ? prazoVal3 + (prazoVal3 === 1 ? " ano" : " anos") : prazoVal3 + (prazoVal3 === 1 ? " mês" : " meses")) + ", aporte " + money(mensalNecessario) + " por mês. Do total, " + money(totalInvestido) + " sai do seu bolso e " + money(totalJuros) + " vem dos juros.";
-        }
-      }
-
-      var calcs = { 1: calc1, 2: calc2, 3: calc3 };
-      var defaults = {
-        1: { "c1-inicial": "", "c1-mensal": "", "c1-taxa": "", "c1-correcao": "", "c1-prazo": "" },
-        2: { "c2-inicial": "", "c2-mensal": "", "c2-rendimento": "", "c2-taxa": "", "c2-prazo": "", "c2-meta": "" },
-        3: { "c3-inicial": "", "c3-rendimento": "", "c3-prazo": "", "c3-meta": "", "c3-mensal-atual": "" }
-      };
-      var selects = {
-        1: { "c1-taxa-periodo": "ano", "c1-prazo-unidade": "anos" },
-        2: { "c2-prazo-unidade": "anos" },
-        3: { "c3-prazo-unidade": "anos" }
-      };
-
-      /* ---------- Interligação entre as calculadoras ----------
-         Aporte inicial, aporte mensal, prazo e taxa de rendimento anual
-         são compartilhados: digitar em uma calculadora transcreve na
-         hora para a outra.
-         A unidade do prazo (anos/meses) também é compartilhada. */
-      var linkedFields = {
-        "c1-inicial": ["c2-inicial", "c3-inicial"],
-        "c2-inicial": ["c1-inicial", "c3-inicial"],
-        "c3-inicial": ["c1-inicial", "c2-inicial"],
-        "c1-mensal": ["c2-mensal", "c3-mensal-atual"],
-        "c2-mensal": ["c1-mensal", "c3-mensal-atual"],
-        "c3-mensal-atual": ["c1-mensal", "c2-mensal"],
-        "c1-prazo": ["c2-prazo", "c3-prazo"],
-        "c2-prazo": ["c1-prazo", "c3-prazo"],
-        "c3-prazo": ["c1-prazo", "c2-prazo"]
-      };
-      var linkedSelects = {
-        "c1-prazo-unidade": ["c2-prazo-unidade", "c3-prazo-unidade"],
-        "c2-prazo-unidade": ["c1-prazo-unidade", "c3-prazo-unidade"],
-        "c3-prazo-unidade": ["c1-prazo-unidade", "c2-prazo-unidade"]
-      };
-      function syncLinked(sourceId) {
-        var targets = linkedFields[sourceId];
-        if (!targets) return;
-        var source = $(sourceId);
-        if (!source) return;
-        targets.forEach(function (targetId) {
-          var target = $(targetId);
-          if (target && target.value !== source.value) {
-            target.value = source.value;
-          }
-        });
-      }
-      function syncLinkedSelect(sourceId) {
-        var targets = linkedSelects[sourceId];
-        if (!targets) return;
-        var source = $(sourceId);
-        if (!source) return;
-        targets.forEach(function (targetId) {
-          var target = $(targetId);
-          if (target && target.value !== source.value) {
-            target.value = source.value;
-          }
-        });
-      }
-/* ---------- Sincronia da taxa de rendimento anual ----------
-         A taxa da calculadora 1 (c1-taxa) e a taxa de rendimento anual
-         das calculadoras 2 (c2-rendimento) e 3 (c3-rendimento) são a
-         mesma taxa.
-         Se a calculadora 1 estiver em "ao ano", os valores são iguais.
-         Se estiver em "ao mês", converte entre mensal e anual:
-         anual = (1 + mensal)^12 − 1 · mensal = (1 + anual)^(1/12) − 1. */
-      function formatRateValue(v) {
-        return v.toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 4 });
-      }
-      function setAnnualTargets(annualStr) {
-        ["c2-rendimento", "c3-rendimento"].forEach(function (id) {
-          var t = $(id);
-          if (t && t.value !== annualStr) t.value = annualStr;
-        });
-      }
-      function calc1RateIsAnnual() {
-        var el = $("c1-taxa-periodo");
-        return !el || el.value === "ano";
-      }
-      function syncRateFromCalc1() {
-        var source = $("c1-taxa");
-        if (!source) return;
-        if (!source.value.trim()) {
-          setAnnualTargets("");
-          return;
-        }
-        if (calc1RateIsAnnual()) {
-          setAnnualTargets(source.value);
-        } else {
-          var annual = (Math.pow(1 + val("c1-taxa") / 100, 12) - 1) * 100;
-          setAnnualTargets(formatRateValue(annual));
-        }
-      }
-      function syncRateFromAnnual(sourceId) {
-        var source = $(sourceId);
-        var otherId = sourceId === "c2-rendimento" ? "c3-rendimento" : "c2-rendimento";
-        var other = $(otherId);
-        var target = $("c1-taxa");
-        if (!source) return;
-        if (!source.value.trim()) {
-          if (target && target.value !== "") target.value = "";
-          if (other && other.value !== "") other.value = "";
-          return;
-        }
-        if (other && other.value !== source.value) other.value = source.value;
-        if (target) {
-          if (calc1RateIsAnnual()) {
-            if (target.value !== source.value) target.value = source.value;
-          } else {
-            var monthly = (Math.pow(1 + val(sourceId) / 100, 1 / 12) - 1) * 100;
-            var formatted = formatRateValue(monthly);
-            if (target.value !== formatted) target.value = formatted;
-          }
-        }
-      }
-      function syncRateFromCalc2() { syncRateFromAnnual("c2-rendimento"); }
-      function syncRateFromCalc3() { syncRateFromAnnual("c3-rendimento"); }
-      Object.keys(linkedFields).forEach(function (id) {
-        var el = $(id);
-        if (!el) return;
-        el.addEventListener("input", function () {
-          syncLinked(id);
-          calc1(); calc2(); calc3();
-        });
-        /* Depois que o campo é formatado ao sair dele (blur),
-           copia o valor já formatado para a outra calculadora. */
-        el.addEventListener("blur", function () {
-          syncLinked(id);
-          calc1(); calc2(); calc3();
-        });
-      });
-      Object.keys(linkedSelects).forEach(function (id) {
-        var el = $(id);
-        if (!el) return;
-        el.addEventListener("change", function () {
-          syncLinkedSelect(id);
-          calc1(); calc2(); calc3();
-        });
-        el.addEventListener("input", function () {
-          syncLinkedSelect(id);
-          calc1(); calc2(); calc3();
-        });
-      });
-/* Listeners da taxa sincronizada */
-      (function () {
-        var t1 = $("c1-taxa"), t2 = $("c2-rendimento"), t3 = $("c3-rendimento"), periodo = $("c1-taxa-periodo");
-        if (t1) {
-          t1.addEventListener("input", function () { syncRateFromCalc1(); calc1(); calc2(); calc3(); });
-          t1.addEventListener("blur", function () { syncRateFromCalc1(); calc1(); calc2(); calc3(); });
-        }
-        if (t2) {
-          t2.addEventListener("input", function () { syncRateFromCalc2(); calc1(); calc2(); calc3(); });
-          t2.addEventListener("blur", function () { syncRateFromCalc2(); calc1(); calc2(); calc3(); });
-        }
-        if (t3) {
-          t3.addEventListener("input", function () { syncRateFromCalc3(); calc1(); calc2(); calc3(); });
-          t3.addEventListener("blur", function () { syncRateFromCalc3(); calc1(); calc2(); calc3(); });
-        }
-        if (periodo) {
-          periodo.addEventListener("change", function () { syncRateFromCalc1(); calc1(); calc2(); calc3(); });
-          periodo.addEventListener("input", function () { syncRateFromCalc1(); calc1(); calc2(); calc3(); });
-        }
-      })();
-
-      ["f1", "f2", "f3"].forEach(function (fid, idx) {
-        var form = $(fid), n = idx + 1;
-        form.addEventListener("input", function () { calcs[n](); });
-        form.addEventListener("change", function () { calcs[n](); });
-        form.addEventListener("submit", function (e) { e.preventDefault(); });
-      });
-      document.querySelectorAll("[data-calc]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          var n = b.getAttribute("data-calc");
-          /* Garante a sincronia dos campos compartilhados antes de calcular,
-             usando como origem a calculadora do botão clicado. */
-          if (n === "2") {
-            syncLinked("c2-inicial"); syncLinked("c2-mensal"); syncLinked("c2-prazo"); syncLinkedSelect("c2-prazo-unidade"); syncRateFromCalc2();
-          } else if (n === "3") {
-            syncLinked("c3-inicial"); syncLinked("c3-mensal-atual"); syncLinked("c3-prazo"); syncLinkedSelect("c3-prazo-unidade"); syncRateFromCalc3();
-          } else {
-            syncLinked("c1-inicial"); syncLinked("c1-mensal"); syncLinked("c1-prazo"); syncLinkedSelect("c1-prazo-unidade"); syncRateFromCalc1();
-          }
-          calc1(); calc2(); calc3();
-          var card = $("calc" + n);
-          var res = card.querySelector(".results");
-          if (res) res.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        });
-      });
-      document.querySelectorAll("[data-reset]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          var n = b.getAttribute("data-reset");
-          Object.keys(defaults[n]).forEach(function (id) { $(id).value = defaults[n][id]; });
-          if (selects[n]) Object.keys(selects[n]).forEach(function (id) { $(id).value = selects[n][id]; });
-          /* Limpar também esvazia os campos compartilhados na outra calculadora,
-             incluindo o prazo e a sua unidade. */
-          if (n === "1") {
-            syncLinked("c1-inicial"); syncLinked("c1-mensal"); syncLinked("c1-prazo"); syncLinkedSelect("c1-prazo-unidade");
-            syncRateFromCalc1();
-          } else if (n === "3") {
-            syncLinked("c3-inicial"); syncLinked("c3-mensal-atual"); syncLinked("c3-prazo"); syncLinkedSelect("c3-prazo-unidade");
-            syncRateFromCalc3();
-          } else {
-            syncLinked("c2-inicial"); syncLinked("c2-mensal"); syncLinked("c2-prazo"); syncLinkedSelect("c2-prazo-unidade");
-            syncRateFromCalc2();
-          }
-          calc1(); calc2(); calc3();
-        });
-      });
-
-      calc1(); calc2(); calc3();
-
-      /* ---------- Tema claro / escuro ---------- */
-      (function () {
-        var toggle = $("theme-toggle");
-        var toggleLabel = $("theme-toggle-label");
-        var barLabel = $("theme-bar-label");
-        var metaScheme = document.getElementById("meta-color-scheme");
-        function currentTheme() {
-          return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-        }
-        function renderTheme() {
-          var isLight = currentTheme() === "light";
-          if (toggle) {
-            toggle.setAttribute("aria-pressed", isLight ? "true" : "false");
-            toggle.setAttribute("aria-label", isLight ? "Mudar para tema escuro" : "Mudar para tema claro");
-          }
-          if (toggleLabel) toggleLabel.textContent = isLight ? "escuro" : "claro";
-          if (barLabel) barLabel.textContent = isLight ? "Tema claro ativo" : "Tema escuro ativo";
-          if (metaScheme) metaScheme.setAttribute("content", isLight ? "light" : "dark");
-        }
-        function setTheme(next) {
-          document.documentElement.setAttribute("data-theme", next);
-          renderTheme();
-          calc1(); /* redesenha o gráfico com as cores do novo tema */
-        }
-        if (toggle) toggle.addEventListener("click", function () {
-          setTheme(currentTheme() === "light" ? "dark" : "light");
-        });
-        renderTheme();
-      })();
-
-    })();
-    </script>
-
-    <script>
-    /* ================= SEO POR PÁGINA + PÁGINAS (guias, sobre e privacidade) =================
-       Título e descrição próprios para cada página — é o texto que o
-       Google mostra no resultado da busca e que aparece ao compartilhar
-       o link. Ao trocar de página (hash), o título, a meta description,
-       o Open Graph e a URL canônica são atualizados na hora.
-       Domínio oficial previsto: https://facacontas.com.br/
-       Mapa do site pronto para enviar ao Google Search Console:
-       data:application/octet-stream;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCEtLQogIE1hcGEgZG8gc2l0ZSDigJQgRmHDp2EgQ29udGFzCiAgRG9tw61uaW8gb2ZpY2lhbDogaHR0cHM6Ly9mYWNhY29udGFzLmNvbS5ici8KICBDb21vIHVzYXI6IGRlcG9pcyBkZSByZWdpc3RyYXIgbyBkb23DrW5pbyBlIGhvc3BlZGFyIG8gc2l0ZSwgY29waWUgZXN0ZQogIGFycXVpdm8gcGFyYSBhIHJhaXogZG8gZG9tw61uaW8gY29tbyAvc2l0ZW1hcC54bWwgKGp1bnRvIGRvIHJvYm90cy50eHQpCiAgZSBlbnZpZSBvIGVuZGVyZcOnbyBodHRwczovL2ZhY2Fjb250YXMuY29tLmJyL3NpdGVtYXAueG1sIG5vCiAgR29vZ2xlIFNlYXJjaCBDb25zb2xlIChtZW51IFNpdGVtYXBzKS4KICBBcyBww6FnaW5hcyBkZSBndWlhLCBTb2JyZSBlIFByaXZhY2lkYWRlIGhvamUgYWJyZW0gcG9yIMOibmNvcmEgKCMpIGRlbnRybwogIGRhIHDDoWdpbmEgcHJpbmNpcGFsLCBwb3IgaXNzbyBhcGFyZWNlbSBhYmFpeG8gY29tIG8gIyBjb3JyZXNwb25kZW50ZS4KICDDmmx0aW1hIGF0dWFsaXphw6fDo286IDIwMjYtMTItMDUKLS0+Cjx1cmxzZXQgeG1sbnM9Imh0dHA6Ly93d3cuc2l0ZW1hcHMub3JnL3NjaGVtYXMvc2l0ZW1hcC8wLjkiPgogIDx1cmw+CiAgICA8bG9jPmh0dHBzOi8vZmFjYWNvbnRhcy5jb20uYnIvPC9sb2M+CiAgICA8bGFzdG1vZD4yMDI2LTEyLTA1PC9sYXN0bW9kPgogICAgPGNoYW5nZWZyZXE+d2Vla2x5PC9jaGFuZ2VmcmVxPgogICAgPHByaW9yaXR5PjEuMDwvcHJpb3JpdHk+CiAgPC91cmw+CiAgPHVybD4KICAgIDxsb2M+aHR0cHM6Ly9mYWNhY29udGFzLmNvbS5ici8jY2FsYzE8L2xvYz4KICAgIDxsYXN0bW9kPjIwMjYtMTItMDU8L2xhc3Rtb2Q+CiAgICA8Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPgogICAgPHByaW9yaXR5PjAuOTwvcHJpb3JpdHk+CiAgPC91cmw+CiAgPHVybD4KICAgIDxsb2M+aHR0cHM6Ly9mYWNhY29udGFzLmNvbS5ici8jY2FsYzI8L2xvYz4KICAgIDxsYXN0bW9kPjIwMjYtMTItMDU8L2xhc3Rtb2Q+CiAgICA8Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPgogICAgPHByaW9yaXR5PjAuOTwvcHJpb3JpdHk+CiAgPC91cmw+CiAgPHVybD4KICAgIDxsb2M+aHR0cHM6Ly9mYWNhY29udGFzLmNvbS5ici8jY2FsYzM8L2xvYz4KICAgIDxsYXN0bW9kPjIwMjYtMTItMDU8L2xhc3Rtb2Q+CiAgICA8Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPgogICAgPHByaW9yaXR5PjAuOTwvcHJpb3JpdHk+CiAgPC91cmw+CiAgPHVybD4KICAgIDxsb2M+aHR0cHM6Ly9mYWNhY29udGFzLmNvbS5ici8jZ3VpYXM8L2xvYz4KICAgIDxsYXN0bW9kPjIwMjYtMTItMDU8L2xhc3Rtb2Q+CiAgICA8Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPgogICAgPHByaW9yaXR5PjAuODwvcHJpb3JpdHk+CiAgPC91cmw+CiAgPHVybD4KICAgIDxsb2M+aHR0cHM6Ly9mYWNhY29udGFzLmNvbS5ici8jZ3VpYS9qdXJvcy1jb21wb3N0b3M8L2xvYz4KICAgIDxsYXN0bW9kPjIwMjYtMTItMDU8L2xhc3Rtb2Q+CiAgICA8Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPgogICAgPHByaW9yaXR5PjAuODwvcHJpb3JpdHk+CiAgPC91cmw+CiAgPHVybD4KICAgIDxsb2M+aHR0cHM6Ly9mYWNhY29udGFzLmNvbS5ici8jZ3VpYS9hcG9zZW50YWRvcmlhPC9sb2M+CiAgICA8bGFzdG1vZD4yMDI2LTEyLTA1PC9sYXN0bW9kPgogICAgPGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT4KICAgIDxwcmlvcml0eT4wLjg8L3ByaW9yaXR5PgogIDwvdXJsPgogIDx1cmw+CiAgICA8bG9jPmh0dHBzOi8vZmFjYWNvbnRhcy5jb20uYnIvI2d1aWEvbWV0YTwvbG9jPgogICAgPGxhc3Rtb2Q+MjAyNi0xMi0wNTwvbGFzdG1vZD4KICAgIDxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+CiAgICA8cHJpb3JpdHk+MC44PC9wcmlvcml0eT4KICA8L3VybD4KICA8dXJsPgogICAgPGxvYz5odHRwczovL2ZhY2Fjb250YXMuY29tLmJyLyNzb2JyZTwvbG9jPgogICAgPGxhc3Rtb2Q+MjAyNi0xMi0wNTwvbGFzdG1vZD4KICAgIDxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+CiAgICA8cHJpb3JpdHk+MC42PC9wcmlvcml0eT4KICA8L3VybD4KICA8dXJsPgogICAgPGxvYz5odHRwczovL2ZhY2Fjb250YXMuY29tLmJyLyNwcml2YWNpZGFkZTwvbG9jPgogICAgPGxhc3Rtb2Q+MjAyNi0xMi0wNTwvbGFzdG1vZD4KICAgIDxjaGFuZ2VmcmVxPnllYXJseTwvY2hhbmdlZnJlcT4KICAgIDxwcmlvcml0eT4wLjU8L3ByaW9yaXR5PgogIDwvdXJsPgo8L3VybHNldD4K (ver também data:text/plain;base64,IyByb2JvdHMudHh0IOKAlCBGYcOnYSBDb250YXMKIyBDb21vIHVzYXI6IGRlcG9pcyBkZSByZWdpc3RyYXIgbyBkb23DrW5pbyBlIGhvc3BlZGFyIG8gc2l0ZSwgY29waWUgZXN0ZQojIGFycXVpdm8gcGFyYSBhIHJhaXogZG8gZG9tw61uaW8gY29tbyAvcm9ib3RzLnR4dApVc2VyLWFnZW50OiAqCkFsbG93OiAvCgpTaXRlbWFwOiBodHRwczovL2ZhY2Fjb250YXMuY29tLmJyL3NpdGVtYXAueG1sCg==). */
-    (function () {
-      "use strict";
-      var BASE = "https://facacontas.com.br/";
-      var SEO = {
-        "home": {
-          title: "Faça Contas — Juros compostos com aporte corrigido, aposentadoria e quanto aportar",
-          description: "Faça Contas: calculadoras gratuitas de juros compostos, aposentadoria e quanto aportar por mês. Simule em português simples, sem cadastro, direto no navegador.",
-          path: ""
-        },
-        "calc1": {
-          title: "Calculadora de Juros Compostos com Aporte Corrigido Todo Ano | Faça Contas",
-          description: "Calcule juros compostos com aporte mensal que sobe todo ano. Veja valor final, total investido, juros ganhos, gráfico e tabela ano a ano. Grátis e sem cadastro.",
-          path: "#calc1"
-        },
-        "calc2": {
-          title: "Calculadora de Aposentadoria e Renda Passiva | Faça Contas",
-          description: "Descubra quanto juntar para viver de renda: projete o capital, a renda mensal estimada e o capital necessário para sua meta, com a meta corrigida pela inflação (IPCA).",
-          path: "#calc2"
-        },
-        "calc3": {
-          title: "Quanto Aportar por Mês para Chegar na Meta? Calculadora | Faça Contas",
-          description: "A conta ao contrário: diga quanto quer ter no final, o prazo e a taxa, e descubra quanto precisa guardar por mês para chegar na sua meta. Grátis e sem cadastro.",
-          path: "#calc3"
-        },
-        "guias": {
-          title: "Guias Rápidos de Investimento para Iniciantes | Faça Contas",
-          description: "Guias em português simples sobre juros compostos, quanto juntar para aposentar e quanto guardar por mês — com exemplos de valores reais e link para cada calculadora.",
-          path: "#guias"
-        },
-        "juros-compostos": {
-          title: "O que são Juros Compostos? Explicação Simples com Exemplos | Faça Contas",
-          description: "Entenda juros compostos (juros sobre juros) com exemplos simples: R$ 1.000 a 10% ao ano viram R$ 2.593,74 em 10 anos. Veja também o efeito de guardar todo mês.",
-          path: "#guia/juros-compostos"
-        },
-        "aposentadoria": {
-          title: "Quanto Preciso Juntar para me Aposentar? | Faça Contas",
-          description: "Aprenda a transformar a renda mensal que você quer em capital necessário — e por que a inflação muda essa conta. Com exemplos e calculadora de aposentadoria grátis.",
-          path: "#guia/aposentadoria"
-        },
-        "meta": {
-          title: "Quanto Guardar por Mês para Chegar na Minha Meta? | Faça Contas",
-          description: "Veja quanto guardar por mês para juntar R$ 100 mil e outras metas: em 10 anos a 10% ao ano são R$ 500,34 por mês. Entenda como prazo e aporte inicial mudam a conta.",
-          path: "#guia/meta"
-        },
-        "sobre": {
-          title: "Sobre o Faça Contas — Calculadoras para Quem Está Começando",
-          description: "Conheça o Faça Contas: site gratuito com 3 calculadoras de investimento e 3 guias em português simples. Sem cadastro, cálculos só no seu navegador, sem recomendação de investimento.",
-          path: "#sobre"
-        },
-        "privacidade": {
-          title: "Política de Privacidade | Faça Contas",
-          description: "Política de Privacidade do Faça Contas conforme a LGPD: sem cadastro, sem coleta dos valores digitados nas calculadoras. Entenda cookies, anúncios e seus direitos.",
-          path: "#privacidade"
-        }
-      };
-      function setMeta(id, value) {
-        var el = document.getElementById(id);
-        if (el) el.setAttribute("content", value);
-      }
-      function applySeo(key) {
-        var s = SEO[key] || SEO["home"];
-        document.title = s.title;
-        setMeta("meta-description", s.description);
-        setMeta("meta-og-title", s.title);
-        setMeta("meta-og-description", s.description);
-        setMeta("meta-twitter-title", s.title);
-        setMeta("meta-twitter-description", s.description);
-        var url = BASE + s.path;
-        setMeta("meta-og-url", url);
-        var canon = document.getElementById("meta-canonical");
-        if (canon) canon.setAttribute("href", url);
-      }
-
-      var pages = {
-        "juros-compostos": "pagina-juros-compostos",
-        "aposentadoria": "pagina-aposentadoria",
-        "meta": "pagina-meta",
-        "sobre": "pagina-sobre",
-        "privacidade": "pagina-privacidade"
-      };
-      var main = document.querySelector("main.wrap");
-      function route() {
-        var hash = location.hash || "";
-        var targetId = null;
-        var seoKey = "home";
-        var m = /^#guia\/([a-z-]+)$/.exec(hash);
-        if (m && pages[m[1]]) {
-          targetId = pages[m[1]];
-          seoKey = m[1];
-        } else if (hash === "#sobre") {
-          targetId = pages["sobre"];
-          seoKey = "sobre";
-        } else if (hash === "#privacidade" || hash === "#politica-de-privacidade") {
-          targetId = pages["privacidade"];
-          seoKey = "privacidade";
-        } else if (hash === "#calc1" || hash === "#calc2" || hash === "#calc3" || hash === "#guias") {
-          seoKey = hash.slice(1);
-        }
-        applySeo(seoKey);
-        Object.keys(pages).forEach(function (key) {
-          var el = document.getElementById(pages[key]);
-          if (el) el.hidden = pages[key] !== targetId;
-        });
-        if (main) main.classList.toggle("reading-guide", !!targetId);
-        if (targetId) {
-          window.scrollTo(0, 0);
-        } else if (hash.length > 1 && hash.indexOf("#guia") !== 0 && hash !== "#sobre" && hash !== "#privacidade" && hash !== "#politica-de-privacidade") {
-          var dest = document.getElementById(hash.slice(1));
-          if (dest) dest.scrollIntoView();
-        }
-      }
-      window.addEventListener("hashchange", route);
-      route();
-    })();
-    </script>
 
   </body>
 </html>

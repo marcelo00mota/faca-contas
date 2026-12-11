@@ -25,7 +25,7 @@ As calculadoras são ligadas entre si: mudar o aporte, o prazo ou a taxa em uma 
 - HTML, CSS e JavaScript puros, em um único arquivo (`index.html`) — sem servidor e sem banco de dados.
 - Todos os cálculos rodam no navegador do visitante: nenhum valor digitado é enviado ou guardado.
 - Hospedado na Cloudflare, com domínio próprio.
-- Publicação automática: toda mudança salva na branch `main` deste repositório é publicada no site pela Cloudflare, sem upload manual.
+- Publicação automática: toda mudança salva na branch `main` deste repositório é publicada no site pela Cloudflare, sem upload manual. Mudanças em outras branches geram um link de prévia para revisão antes de publicar.
 
 ## Autor
 
