@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" id="meta-color-scheme" />
+    <script>
+      /* Aplica o tema escolhido antes de desenhar a página (sem piscar). */
+      try {
+        var temaSalvo = localStorage.getItem("faca-contas-tema");
+        if (temaSalvo === "light" || temaSalvo === "dark") {
+          document.documentElement.setAttribute("data-theme", temaSalvo);
+        }
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="data:," />
+    <title>Calculadora de Aposentadoria e Renda Passiva | Faça Contas</title>
+    <meta name="description" content="Descubra quanto juntar para viver de renda: projete o capital, a renda mensal estimada e o capital necessário para sua meta, com a meta corrigida pela inflação (IPCA)." />
+    <meta name="keywords" content="calculadora de aposentadoria, renda passiva, quanto juntar para aposentar, viver de renda, IPCA" />
+    <meta name="author" content="Faça Contas" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#3e7322" />
+    <link rel="canonical" href="https://facacontas.com.br/aposentadoria" />
+    <link rel="sitemap" type="application/xml" title="Mapa do site — Faça Contas" href="/sitemap.xml" />
+    <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Faça Contas" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Calculadora de Aposentadoria e Renda Passiva | Faça Contas" />
+    <meta property="og:description" content="Descubra quanto juntar para viver de renda: projete o capital, a renda mensal estimada e o capital necessário para sua meta, com a meta corrigida pela inflação (IPCA)." />
+    <meta property="og:url" content="https://facacontas.com.br/aposentadoria" />
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Calculadora de Aposentadoria e Renda Passiva | Faça Contas" />
+    <meta name="twitter:description" content="Descubra quanto juntar para viver de renda: projete o capital, a renda mensal estimada e o capital necessário para sua meta, com a meta corrigida pela inflação (IPCA)." />
+    <!-- Dados estruturados para o Google entender o site -->
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@graph": [
+            {
+                  "@type": "WebSite",
+                  "@id": "https://facacontas.com.br/#website",
+                  "url": "https://facacontas.com.br/",
+                  "name": "Faça Contas",
+                  "description": "Calculadoras de investimento, matemática e estudo — feitas para quem está começando.",
+                  "inLanguage": "pt-BR"
+            },
+            {
+                  "@type": "WebApplication",
+                  "url": "https://facacontas.com.br/aposentadoria",
+                  "name": "Calculadora de Aposentadoria e Renda Passiva | Faça Contas",
+                  "description": "Projete o capital, a renda mensal estimada e o capital necessário para viver de renda, com a meta corrigida pela inflação.",
+                  "applicationCategory": "FinanceApplication",
+                  "operatingSystem": "Any",
+                  "browserRequirements": "Requires JavaScript",
+                  "inLanguage": "pt-BR",
+                  "isAccessibleForFree": true,
+                  "offers": {
+                        "@type": "Offer",
+                        "price": "0",
+                        "priceCurrency": "BRL"
+                  }
+            }
+      ]
+}
+    </script>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script src="/assets/app.js" defer></script>
+  </head>
+  <body>
+
+    <header class="theme-bar">
+      <div class="theme-bar-inner">
+        <a class="site-brand" href="/" aria-label="Faça Contas — página inicial">
+          <span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg></span>
+          <span class="brand-name">Faça <em>Contas</em></span>
+        </a>
+        <span class="theme-bar-label" id="theme-bar-label">Tema claro ativo</span>
+        <nav class="site-nav" aria-label="Navegação do site">
+          <a href="/#calc1">Juros compostos</a>
+          <a href="/aposentadoria" aria-current="page">Aposentadoria</a>
+          <a href="/quanto-aportar">Quanto aportar</a>
+          <a href="/#guias">Guias</a>
+          <a href="/sobre">Sobre</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="true" aria-label="Mudar para tema escuro">
+          <span class="theme-switch" aria-hidden="true"><span class="theme-knob"></span></span>
+          <span id="theme-toggle-label">escuro</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- ===== 2. APOSENTADORIA E RENDA PASSIVA ===== -->
+      <section class="card" id="calc2" aria-labelledby="h-calc2">
+        <h1 id="h-calc2">2 · Aposentadoria e renda passiva</h1>
+        <p class="lede">Projeta o capital que você terá no fim do prazo, a renda mensal que esse capital pode pagar e quanto capital a sua meta de renda exige. O rendimento faz o dinheiro crescer; a inflação (IPCA) só corrige a sua meta ao longo do tempo.</p>
+        <form class="fields" id="f2" novalidate>
+          <div class="field">
+            <label for="c2-inicial">Aporte inicial</label>
+            <div class="control"><span class="affix">R$</span><input id="c2-inicial" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" /></div>
+          </div>
+          <div class="field">
+            <label for="c2-mensal">Aporte mensal</label>
+            <div class="control"><span class="affix">R$</span><input id="c2-mensal" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" /></div>
+          </div>
+          <div class="field">
+            <label for="c2-rendimento">Taxa de rendimento anual</label>
+            <div class="control"><input id="c2-rendimento" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><span class="affix">% a.a.</span></div>
+          </div>
+          <div class="field">
+            <label for="c2-taxa">Taxa de inflação anual (IPCA)</label>
+            <div class="control"><input id="c2-taxa" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><span class="affix">% a.a.</span></div>
+          </div>
+          <div class="field">
+            <label for="c2-prazo">Prazo</label>
+            <div class="control"><input id="c2-prazo" type="text" inputmode="numeric" autocomplete="off" placeholder="0" />
+              <select id="c2-prazo-unidade" aria-label="Unidade do prazo">
+                <option value="anos" selected>anos</option>
+                <option value="meses">meses</option>
+              </select>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="c2-meta">Meta de renda mensal desejada (em valores de hoje)</label>
+            <div class="control"><span class="affix">R$</span><input id="c2-meta" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" /></div>
+          </div>
+        </form>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-calc="2">Calcular</button>
+          <button type="button" class="btn btn-ghost" data-reset="2">Limpar</button>
+        </div>
+        <div class="results" aria-live="polite">
+          <h3>Resultado</h3>
+          <div class="stats">
+            <div class="stat hero-stat"><div class="k">Capital final projetado</div><div class="v" id="r2-capital">—</div></div>
+            <div class="stat"><div class="k">Renda mensal estimada com esse capital</div><div class="v" id="r2-renda">—</div></div>
+            <div class="stat"><div class="k">Meta corrigida pela inflação no fim do prazo</div><div class="v" id="r2-meta-corrigida">—</div></div>
+            <div class="stat"><div class="k">Capital necessário para a sua meta corrigida</div><div class="v violet" id="r2-necessario">—</div></div>
+          </div>
+          <div class="status-line" id="r2-status">Preencha os valores para ver se a meta é atingida.</div>
+        </div>
+      </section>
+
+      
+
+      <article class="calc-text" aria-labelledby="h-texto2">
+        <h2 id="h-texto2">2. Aposentadoria e renda passiva</h2>
+        <h3>O que esta calculadora faz</h3>
+        <p>Ela responde a pergunta de quem quer viver de renda: quanto dinheiro eu preciso juntar para que só o rendimento mensal pague as minhas contas, sem eu precisar mexer no valor principal?</p>
+        <p>Ela faz três coisas ao mesmo tempo. Projeta o capital que você terá no fim do prazo, guardando todo mês. Estima a renda mensal que esse capital pode pagar. E calcula quanto capital a sua meta de renda exige — já corrigida pela inflação, para a meta valer o mesmo no futuro que vale hoje.</p>
+        <h3>Como funciona a conta</h3>
+        <p>A conta, em palavras, é uma divisão: capital necessário = renda mensal que você quer ÷ taxa de rendimento do mês. Se o seu dinheiro rende 10% ao ano, isso dá mais ou menos 0,8% ao mês (0,7974%, para ser exato). Então cada R$ 1.000,00 de renda mensal &quot;custa&quot; cerca de R$ 125 mil de capital.</p>
+        <p>Um exemplo: você quer uma renda de R$ 3.000,00 por mês, com rendimento de 10% ao ano. A conta é R$ 3.000,00 ÷ 0,7974% ≈ R$ 376.216,10. Com um capital de mais ou menos R$ 376 mil rendendo 10% ao ano, o rendimento de cada mês seria de uns R$ 3.000,00 — e o capital continuaria lá, rendendo de novo no mês seguinte.</p>
+        <p>Para ter uma noção de outros valores, sempre com rendimento de 10% ao ano: R$ 2.000,00 por mês pedem cerca de R$ 250.810,73 de capital; R$ 3.000,00 pedem R$ 376.216,10; e R$ 5.000,00 pedem R$ 627.026,83.</p>
+        <h3>O detalhe que muda tudo: a inflação</h3>
+        <p>Tem um problema nessa conta: ela vale para hoje. Daqui a 20 anos, R$ 3.000,00 não vão comprar as mesmas coisas que compram agora, porque os preços sobem com a inflação.</p>
+        <p>Com uma inflação de 4,5% ao ano (um exemplo próximo do IPCA de vários anos), para ter daqui a 20 anos o mesmo poder de compra dos R$ 3.000,00 de hoje, você precisaria receber R$ 7.235,14 por mês. E o capital necessário para essa renda sobe junto: cerca de R$ 907.325,64.</p>
+        <p>É por isso que esta calculadora tem dois campos separados: a taxa de rendimento, que faz o capital crescer e paga a renda, e a taxa de inflação (IPCA), que só corrige a sua meta ao longo do prazo. Ela mostra a sua meta já corrigida e o capital necessário para atingi-la — sem misturar as duas coisas.</p>
+        <h3>E como chegar nesse capital?</h3>
+        <p>Juntando um pouco todo mês, com os juros compostos trabalhando junto. Outro exemplo: começando com R$ 10.000,00 e guardando R$ 500,00 por mês durante 25 anos, a 10% ao ano, você chegaria a um capital de R$ 725.009,51 — que, na mesma taxa, pagaria uma renda estimada de R$ 5.781,33 por mês.</p>
+        <p>Não existe um número único de &quot;quanto preciso&quot;: ele depende da renda que você quer, do prazo que você tem e das taxas que você digita. O papel da calculadora é mostrar esse número com as suas próprias premissas, para você ajustar o plano — aportar um pouco mais, dar mais tempo, ou rever a meta.</p>
+        <h3>Campo por campo</h3>
+        <ul>
+          <li><strong>Aporte inicial:</strong> o que você já tem guardado hoje. Pode ser zero.</li>
+          <li><strong>Aporte mensal:</strong> quanto você consegue guardar por mês.</li>
+          <li><strong>Taxa de rendimento anual:</strong> quanto o dinheiro rende por ano na simulação. Ela faz o capital crescer e define a renda estimada.</li>
+          <li><strong>Taxa de inflação anual (IPCA):</strong> quanto os preços sobem por ano. Ela só corrige a sua meta de renda ao longo do prazo — não faz o capital crescer.</li>
+          <li><strong>Prazo:</strong> por quantos anos (ou meses) você vai guardar antes de viver da renda.</li>
+          <li><strong>Meta de renda mensal desejada (em valores de hoje):</strong> quanto você quer receber por mês, com o poder de compra de hoje. A calculadora corrige esse valor pela inflação até o fim do prazo.</li>
+        </ul>
+        <h3>Perguntas frequentes</h3>
+        <h3>A renda mensal estimada gasta o meu capital?</h3>
+        <p>Não, na ideia desta conta. A renda estimada é o rendimento mensal do capital — o capital continua lá, rendendo de novo no mês seguinte. É uma estimativa, não uma garantia: o rendimento real varia.</p>
+        <h3>Qual inflação devo colocar?</h3>
+        <p>Use um valor de exemplo, como 4,5% ao ano, só para entender o efeito. A inflação real muda ano a ano, e a calculadora aceita qualquer valor que você digitar para simular outros cenários.</p>
+        <h3>E se o rendimento for menor que a inflação?</h3>
+        <p>Aí o poder de compra do seu dinheiro cai com o tempo, mesmo com o saldo subindo em reais. Por isso os dois campos são separados: dá para testar cenários em que o rendimento ganha da inflação e cenários em que não ganha.</p>
+        <h3>O que acontece se o capital projetado for menor que o capital necessário?</h3>
+        <p>A calculadora mostra que a meta não foi atingida. Aí você pode ajustar o plano: guardar mais por mês, dar mais prazo, ou rever a meta de renda para um valor que caiba na sua realidade.</p>
+        <h3>O resultado é uma recomendação de investimento?</h3>
+        <p>Não. Isto é uma simulação educacional. As taxas são exemplos digitados por você, o rendimento varia e não é garantido, e esta página não diz onde investir nem quanto você deve guardar.</p>
+      </article>
+
+      <nav class="see-also" aria-labelledby="h-veja-tambem">
+        <h2 id="h-veja-tambem">Veja também</h2>
+        <ul>
+          <li><a href="/#calc1">Calculadora de juros compostos</a> <span>— veja quanto o seu dinheiro pode render com aportes que sobem todo ano</span></li>
+          <li><a href="/quanto-aportar">Quanto aportar para chegar na meta</a> <span>— a conta ao contrário, para qualquer objetivo com prazo e valor</span></li>
+          <li><a href="/guia-aposentadoria">Guia: quanto preciso juntar para me aposentar?</a> <span>— a ideia por trás desta conta, com exemplos</span></li>
+        </ul>
+      </nav>
+
+      <footer>
+        <div class="foot-brand"><span class="brand-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg></span> Faça Contas</div>
+        <nav class="foot-links" aria-label="Páginas do site">
+          <a href="/sobre">Sobre</a>
+          <a href="/privacidade">Política de Privacidade</a>
+          <a href="/#guias">Guias rápidos</a>
+          <a href="/#calc1">Calculadoras</a>
+          <a href="/sitemap.xml">Mapa do site</a>
+          <a href="mailto:contato@facacontas.com.br">contato@facacontas.com.br</a>
+        </nav>
+        <p>Simulação educacional: as taxas são exemplos e os resultados são estimativas matemáticas, não promessas de rendimento. Esta página não é recomendação de investimento.</p>
+        <p>Todos os cálculos acontecem no seu navegador, com os valores que você digita.</p>
+      </footer>
+    </main>
+
+  </body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" id="meta-color-scheme" />
+    <script>
+      /* Aplica o tema escolhido antes de desenhar a página (sem piscar). */
+      try {
+        var temaSalvo = localStorage.getItem("faca-contas-tema");
+        if (temaSalvo === "light" || temaSalvo === "dark") {
+          document.documentElement.setAttribute("data-theme", temaSalvo);
+        }
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="data:," />
+    <title>O que são Juros Compostos? Explicação Simples com Exemplos | Faça Contas</title>
+    <meta name="description" content="Entenda juros compostos (juros sobre juros) com exemplos simples: R$ 1.000 a 10% ao ano viram R$ 2.593,74 em 10 anos. Veja também o efeito de guardar todo mês." />
+    <meta name="author" content="Faça Contas" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#3e7322" />
+    <link rel="canonical" href="https://facacontas.com.br/guia-juros-compostos" />
+    <link rel="sitemap" type="application/xml" title="Mapa do site — Faça Contas" href="/sitemap.xml" />
+    <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Faça Contas" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="O que são Juros Compostos? Explicação Simples com Exemplos | Faça Contas" />
+    <meta property="og:description" content="Entenda juros compostos (juros sobre juros) com exemplos simples: R$ 1.000 a 10% ao ano viram R$ 2.593,74 em 10 anos. Veja também o efeito de guardar todo mês." />
+    <meta property="og:url" content="https://facacontas.com.br/guia-juros-compostos" />
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="O que são Juros Compostos? Explicação Simples com Exemplos | Faça Contas" />
+    <meta name="twitter:description" content="Entenda juros compostos (juros sobre juros) com exemplos simples: R$ 1.000 a 10% ao ano viram R$ 2.593,74 em 10 anos. Veja também o efeito de guardar todo mês." />
+    <!-- Dados estruturados para o Google entender o site -->
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "O que são juros compostos?",
+      "description": "Entenda juros compostos (juros sobre juros) com exemplos simples e o efeito de guardar todo mês.",
+      "inLanguage": "pt-BR",
+      "mainEntityOfPage": "https://facacontas.com.br/guia-juros-compostos",
+      "author": {
+            "@type": "Organization",
+            "name": "Faça Contas"
+      },
+      "publisher": {
+            "@type": "Organization",
+            "name": "Faça Contas"
+      }
+}
+    </script>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script src="/assets/app.js" defer></script>
+  </head>
+  <body>
+
+    <header class="theme-bar">
+      <div class="theme-bar-inner">
+        <a class="site-brand" href="/" aria-label="Faça Contas — página inicial">
+          <span class="brand-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg></span>
+          <span class="brand-name">Faça <em>Contas</em></span>
+        </a>
+        <span class="theme-bar-label" id="theme-bar-label">Tema claro ativo</span>
+        <nav class="site-nav" aria-label="Navegação do site">
+          <a href="/#calc1">Juros compostos</a>
+          <a href="/aposentadoria">Aposentadoria</a>
+          <a href="/quanto-aportar">Quanto aportar</a>
+          <a href="/#guias">Guias</a>
+          <a href="/sobre">Sobre</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="true" aria-label="Mudar para tema escuro">
+          <span class="theme-switch" aria-hidden="true"><span class="theme-knob"></span></span>
+          <span id="theme-toggle-label">escuro</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- ===== GUIA 1: O QUE SÃO JUROS COMPOSTOS ===== -->
+      <article class="guide-page" aria-labelledby="h-guia1">
+        <a class="back-link" href="/#guias"><span aria-hidden="true">←</span> Voltar para os guias</a>
+        <h1 id="h-guia1">O que são juros compostos?</h1>
+        <p class="guide-lede">Juros compostos são os famosos “juros sobre juros”: o rendimento de cada mês se junta ao seu dinheiro e, no mês seguinte, rende junto com ele. É por isso que, com o tempo, o crescimento acelera — como uma bola de neve descendo a montanha.</p>
+        <p>Nos juros simples, o rendimento é sempre calculado só sobre o valor inicial. Nos juros compostos, ele é calculado sobre <strong>tudo o que já está lá</strong>: o valor inicial mais todos os rendimentos anteriores. A diferença parece pequena no começo, mas fica enorme com o passar dos anos.</p>
+
+        <h2>Um exemplo bem simples</h2>
+        <p>Imagine que você guarda <strong>R$ 1.000,00</strong> rendendo <strong>10% ao ano</strong> e não coloca nem tira mais nada. Veja o que acontece:</p>
+        <div class="guide-table">
+          <div class="table-scroll" style="max-height:none">
+            <table>
+              <thead><tr><th>Depois de</th><th>Saldo</th><th>Você ganhou</th></tr></thead>
+              <tbody>
+                <tr><td>1 ano</td><td>1.100,00</td><td>100,00</td></tr>
+                <tr><td>2 anos</td><td>1.210,00</td><td>210,00</td></tr>
+                <tr><td>3 anos</td><td>1.331,00</td><td>331,00</td></tr>
+                <tr><td>5 anos</td><td>1.610,51</td><td>610,51</td></tr>
+                <tr><td>10 anos</td><td>2.593,74</td><td>1.593,74</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p>Repare no segundo ano: você ganhou <strong>R$ 110,00</strong>, e não R$ 100,00 como no primeiro. Isso porque os R$ 100,00 do primeiro ano também renderam 10%. É esse “rendimento do rendimento” que faz a curva subir cada vez mais rápido.</p>
+        <p>Se fossem juros simples, seriam sempre R$ 100,00 por ano: em 10 anos, o saldo seria de R$ 2.000,00. Com juros compostos, são <strong>R$ 2.593,74</strong> — quase R$ 600,00 a mais, sem você colocar nenhum real extra.</p>
+
+        <h2>E guardando um pouco todo mês?</h2>
+        <p>Na vida real, quase ninguém guarda um valor uma vez só. O comum é guardar um pouco todo mês — e aí os juros compostos trabalham sobre cada aporte também.</p>
+        <div class="example">
+          <p class="ex-title">Exemplo</p>
+          <p>Guardando <strong>R$ 300,00 por mês</strong>, a <strong>10% ao ano</strong>, durante <strong>20 anos</strong>:</p>
+          <p>Sai do seu bolso: <span class="ex-big">R$ 72.000,00</span></p>
+          <p>Valor final: <span class="ex-big">R$ 215.477,77</span></p>
+          <p>Ou seja: dos R$ 215 mil, <strong>R$ 143.477,77 vieram só dos juros</strong> — mais do que o dobro do que saiu do seu bolso. O tempo fez a maior parte do trabalho.</p>
+        </div>
+
+        <h2>O empurrão do aporte que sobe todo ano</h2>
+        <p>Tem um truque a mais: quando a sua renda sobe, você pode subir junto o valor que guarda por mês. Na primeira calculadora do Faça Contas, o aporte é corrigido uma vez por ano por uma taxa que você escolhe — separada da taxa de juros, que só rende o saldo.</p>
+        <p>No mesmo exemplo acima, se os R$ 300,00 subirem <strong>5% ao ano</strong> (no último ano, o aporte já seria de R$ 758,09 por mês), o valor final sobe para <strong>R$ 306.556,09</strong>. Você colocaria R$ 119.037,43 do bolso ao longo dos 20 anos — e ganharia mais de R$ 91 mil a mais no resultado final, comparado ao aporte parado.</p>
+
+        <h2>Como usar a calculadora</h2>
+        <ol>
+          <li>Digite o <strong>aporte inicial</strong> (o que você já tem guardado, pode ser zero).</li>
+          <li>Digite o <strong>aporte mensal</strong> do primeiro ano.</li>
+          <li>Coloque a <strong>taxa de juros</strong> que você quer simular, ao ano ou ao mês.</li>
+          <li>Se quiser, preencha a <strong>taxa que atualiza o aporte</strong> — por exemplo, o reajuste que você espera no salário.</li>
+          <li>Escolha o <strong>prazo</strong> e veja o resultado, o gráfico e a tabela ano a ano.</li>
+        </ol>
+        <div class="guide-cta">
+          <a class="btn btn-primary" href="/#calc1">Calcular meus juros compostos</a>
+          <a class="btn btn-ghost" href="/#guias">Ver os outros guias</a>
+        </div>
+        <p class="guide-fonte">As taxas deste guia são exemplos para explicar a conta. Nenhum investimento garante 10% ao ano — rendimento passado ou simulado não é promessa de rendimento futuro.</p>
+      </article>
+
+      
+
+      <footer>
+        <div class="foot-brand"><span class="brand-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg></span> Faça Contas</div>
+        <nav class="foot-links" aria-label="Páginas do site">
+          <a href="/sobre">Sobre</a>
+          <a href="/privacidade">Política de Privacidade</a>
+          <a href="/#guias">Guias rápidos</a>
+          <a href="/#calc1">Calculadoras</a>
+          <a href="/sitemap.xml">Mapa do site</a>
+          <a href="mailto:contato@facacontas.com.br">contato@facacontas.com.br</a>
+        </nav>
+        <p>Simulação educacional: as taxas são exemplos e os resultados são estimativas matemáticas, não promessas de rendimento. Esta página não é recomendação de investimento.</p>
+        <p>Todos os cálculos acontecem no seu navegador, com os valores que você digita.</p>
+      </footer>
+    </main>
+
+  </body>
+</html>
