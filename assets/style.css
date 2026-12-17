@@ -162,11 +162,11 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
         clip:rect(0 0 0 0); white-space:nowrap;
       }
       .theme-toggle{
-        display:inline-flex; align-items:center; gap:9px; flex:none;
-        font-family:var(--sans); font-size:13.5px; font-weight:700;
+        display:inline-flex; align-items:center; gap:8px; flex:none;
+        font-family:var(--sans); font-size:13px; font-weight:700;
         background:var(--panel); color:var(--text);
         border:1px solid var(--line); border-radius:999px;
-        padding:7px 14px 7px 10px; min-height:40px; cursor:pointer;
+        padding:6px 12px 6px 9px; min-height:38px; cursor:pointer;
         white-space:nowrap; margin-left:4px;
       }
       .theme-toggle:hover{ border-color:var(--faint); }
@@ -175,15 +175,15 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
          para a esquerda no tema claro e para a direita no tema escuro. */
       .theme-toggle .theme-switch{
         position:relative; flex:none;
-        width:54px; height:30px; border-radius:999px;
+        width:46px; height:26px; border-radius:999px;
         background:var(--select-bg);
         border:1px solid var(--line);
       }
       .theme-toggle .theme-knob{
         position:absolute; top:50%; left:3px;
-        width:22px; height:22px; border-radius:50%;
+        width:18px; height:18px; border-radius:50%;
         background:var(--green);
-        transform:translate(24px, -50%); /* tema escuro: círculo à direita */
+        transform:translate(20px, -50%); /* tema escuro: círculo à direita */
         transition:transform .38s cubic-bezier(.45,.05,.25,1.15);
       }
       :root[data-theme="light"] .theme-toggle .theme-knob{
@@ -609,17 +609,35 @@ button, [role="button"], select, summary, input:not([type="checkbox"], [type="ra
       .menu-toggle{ display:none; }
       .mobile-nav{ display:none; }
       @media (max-width:640px){
+        .theme-bar-inner{ gap:8px; }
+        .site-brand{ gap:8px; }
+        .site-brand .brand-mark{ width:32px; height:32px; border-radius:9px; }
+        .site-brand .brand-name{ font-size:16px; }
         .menu-toggle{
-          display:inline-flex; align-items:center; gap:7px; flex:none;
-          font-family:var(--sans); font-size:13.5px; font-weight:700;
+          display:inline-flex; align-items:center; gap:6px; flex:none;
+          font-family:var(--sans); font-size:12.5px; font-weight:700;
           background:var(--panel); color:var(--text);
           border:1px solid var(--line); border-radius:999px;
-          padding:7px 14px; min-height:40px; cursor:pointer;
+          padding:6px 11px; min-height:36px; cursor:pointer;
           white-space:nowrap; margin-left:auto;
         }
         .menu-toggle:hover{ border-color:var(--faint); }
         .menu-toggle:focus-visible{ outline:2px solid var(--green); outline-offset:2px; }
-        .theme-toggle{ margin-left:0; }
+        /* Botão de tema compacto no celular: letra menor, menos
+           respiro lateral e chave menor, para a fileira do topo
+           caber sem apertar o botão contra a borda da tela. */
+        .theme-toggle{
+          margin-left:0; gap:6px;
+          font-size:12px; padding:5px 10px 5px 7px; min-height:36px;
+        }
+        .theme-toggle .theme-switch{ width:38px; height:22px; }
+        .theme-toggle .theme-knob{
+          left:2px; width:16px; height:16px;
+          transform:translate(16px, -50%); /* tema escuro: círculo à direita */
+        }
+        :root[data-theme="light"] .theme-toggle .theme-knob{
+          transform:translate(0, -50%); /* tema claro: círculo à esquerda */
+        }
         .theme-bar.menu-open .mobile-nav{ display:block; }
         .mobile-nav{
           border-top:1px solid var(--line-soft);
