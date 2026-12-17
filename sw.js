@@ -13,7 +13,7 @@
  */
 "use strict";
 
-var CACHE = "faca-contas-v2";
+var CACHE = "faca-contas-v3";
 
 var ARQUIVOS = [
   "/",
